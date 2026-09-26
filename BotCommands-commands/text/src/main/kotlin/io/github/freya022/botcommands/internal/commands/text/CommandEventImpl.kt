@@ -103,7 +103,7 @@ internal class CommandEventImpl private constructor(
                 if (mentionable != null) {
                     return mentionable as T
                 }
-            } catch (ignored: NumberFormatException) {
+            } catch (_: NumberFormatException) {
                 throw BadIdException()
             } catch (e: ErrorResponseException) {
                 if (e.errorResponse == ErrorResponse.UNKNOWN_USER || e.errorResponse == ErrorResponse.UNKNOWN_MEMBER) {

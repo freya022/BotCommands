@@ -109,14 +109,14 @@ class AutocompleteHandler internal constructor(
                 JDAOptionType.INTEGER -> {
                     try {
                         Command.Choice(this, toLong())
-                    } catch (e: NumberFormatException) {
+                    } catch (_: NumberFormatException) {
                         null
                     }
                 }
                 JDAOptionType.NUMBER -> {
                     try {
                         Command.Choice(this, toDouble())
-                    } catch (e: NumberFormatException) {
+                    } catch (_: NumberFormatException) {
                         null
                     }
                 }

@@ -23,7 +23,7 @@ internal class IntegerResolver : ClassParameterResolver<IntegerResolver, Int>(In
     ): Int? {
         return try {
             optionMapping.asInt
-        } catch (e: NumberFormatException) { //Can't have discord to send us actual input when autocompleting lmao
+        } catch (_: NumberFormatException) { //Can't have discord to send us actual input when autocompleting lmao
             0
         }
     }
