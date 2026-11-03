@@ -49,6 +49,7 @@ class BotCommandsMessagesTests : AbstractMessagesTests() {
             methodCall(messages::resolverUserNotFound) { this(mockk(), 0) },
             methodCall(messages::componentNotAllowed) { this(mockk()) },
             methodCall(messages::componentExpired) { this(mockk()) },
+            methodCall(messages::componentIncompatible) { this(mockk()) },
             methodCall(messages::modalExpired) { this(mockk()) },
         )
 
