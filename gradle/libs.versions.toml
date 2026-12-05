@@ -10,7 +10,6 @@ h2 = "2.5.252"
 hikaricp = "7.1.0"
 jackson = "2.23.0"
 javaStringSimilarity = "2.0.0"
-jda = "6.7.0"
 jdaEmojis = "3.0.0"
 jemoji = "1.7.6"
 jetbrainsAnnotations = "26.1.0"
@@ -53,7 +52,7 @@ jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", ver
 jackson-dataformat-yaml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml", version.ref = "jackson" }
 jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
 javaStringSimilarity = { module = "info.debatty:java-string-similarity", version.ref = "javaStringSimilarity" }
-jda = { module = "net.dv8tion:JDA", version.ref = "jda" }
+jda = "io.github.freya022:JDA:c5d2c52028"
 jdaEmojis = { module = "dev.freya02:jda-emojis", version.ref = "jdaEmojis" }
 jemoji = { module = "net.fellbaum:jemoji", version.ref = "jemoji" }
 jetbrainsAnnotations = { module = "org.jetbrains:annotations", version.ref = "jetbrainsAnnotations" }
