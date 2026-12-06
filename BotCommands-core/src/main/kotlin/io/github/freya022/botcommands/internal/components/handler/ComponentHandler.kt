@@ -1,6 +1,7 @@
 package io.github.freya022.botcommands.internal.components.handler
 
 import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
+import io.github.freya022.botcommands.api.components.annotations.JDAMenuActionItemListener
 import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
 import io.github.freya022.botcommands.api.components.serialization.SerializedComponentData
 import io.github.freya022.botcommands.api.components.serialization.exceptions.ComponentSerializationException
@@ -74,6 +75,8 @@ internal object PersistentHandlerComponentDataOptionCache {
                     ?: throwArgument("No ${annotationRef<JDAButtonListener>()} named '$handlerName' exists")
                 ComponentType.SELECT_MENU -> container.getSelectMenuDescriptor(handlerName)
                     ?: throwArgument("No ${annotationRef<JDASelectMenuListener>()} named '$handlerName' exists")
+                ComponentType.MENU_ACTION_ITEM -> container.getMenuActionItemDescriptor(handlerName)
+                    ?: throwArgument("No ${annotationRef<JDAMenuActionItemListener>()} named '$handlerName' exists")
             }
             descriptor.allOptionsOrdered.filterIsInstance<ComponentHandlerOption>().unmodifiableView()
         }
