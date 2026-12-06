@@ -8,6 +8,16 @@ dependencyResolutionManagement {
 
     repositories {
         mavenCentral()
+
+        exclusiveContent {
+            forRepository {
+                maven("https://jitpack.io")
+            }
+
+            filter {
+                includeModule("io.github.freya022", "JDA")
+            }
+        }
     }
 }
 

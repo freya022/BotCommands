@@ -5,7 +5,9 @@ import io.github.freya022.botcommands.internal.utils.throwArgument
 internal enum class ComponentType(val key: Int) {
     GROUP(0),
     BUTTON(1),
-    SELECT_MENU(2);
+    SELECT_MENU(2),
+    MENU_ACTION_ITEM(3),
+    ;
 
     companion object {
         fun fromId(key: Int): ComponentType {

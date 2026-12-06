@@ -5,6 +5,7 @@ import io.github.classgraph.MethodInfo
 import io.github.freya022.botcommands.api.commands.annotations.Command
 import io.github.freya022.botcommands.api.commands.application.slash.autocomplete.annotations.AutocompleteHandler
 import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
+import io.github.freya022.botcommands.api.components.annotations.JDAMenuActionItemListener
 import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
 import io.github.freya022.botcommands.api.core.annotations.Handler
 import io.github.freya022.botcommands.api.core.service.ClassGraphProcessor
@@ -22,6 +23,7 @@ private val logger = KotlinLogging.logger { }
 private val handlerAnnotations = listOf(
     JDAButtonListener::class.jvmName,
     JDASelectMenuListener::class.jvmName,
+    JDAMenuActionItemListener::class.jvmName,
     AutocompleteHandler::class.jvmName,
     ModalHandler::class.jvmName
 )
