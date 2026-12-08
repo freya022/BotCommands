@@ -49,6 +49,15 @@ class InlineContainer : InlineComponent {
 
     val components = mutableListOf<ContainerChildComponent>()
 
+    /**
+     * See [ActionRow][net.dv8tion.jda.api.components.actionrow.ActionRow].
+     *
+     * @param components Components of this row
+     * @param uniqueId   Unique identifier of this component
+     * @param block      Lambda allowing further configuration
+     *
+     * @see ActionRowChildComponent
+     */
     inline fun actionRow(
         vararg components: ActionRowChildComponent,
         uniqueId: Int = -1,
@@ -60,6 +69,15 @@ class InlineContainer : InlineComponent {
         }
     }
 
+    /**
+     * See [ActionRow][net.dv8tion.jda.api.components.actionrow.ActionRow].
+     *
+     * @param components Components of this row
+     * @param uniqueId   Unique identifier of this component
+     * @param block      Lambda allowing further configuration
+     *
+     * @see ActionRowChildComponent
+     */
     inline fun actionRow(
         components: Collection<ActionRowChildComponent> = emptyList(),
         uniqueId: Int = -1,
