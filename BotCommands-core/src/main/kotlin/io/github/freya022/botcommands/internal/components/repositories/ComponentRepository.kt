@@ -375,9 +375,8 @@ internal class ComponentRepository(
         preparedStatement(
             """
                 update bc_component
-                set expires_at = now() + (reset_timeout_on_use_duration_ms || 'milliseconds')::interval
+                set expires_at = now() + (reset_timeout_on_use_duration_ms * INTERVAL '0.001' SECOND)
                 where component_id = ?
-                returning expires_at
             """.trimIndent(),
             columnNames = arrayOf("expires_at")
         ) {
