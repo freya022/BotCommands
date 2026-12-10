@@ -53,7 +53,7 @@ jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", ver
 jackson-dataformat-yaml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml", version.ref = "jackson" }
 jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
 javaStringSimilarity = { module = "info.debatty:java-string-similarity", version.ref = "javaStringSimilarity" }
-jda = { module = "net.dv8tion:JDA", version.ref = "jda" }
+jda = "io.github.freya022:JDA:29a910d5ef"
 jdaEmojis = { module = "dev.freya02:jda-emojis", version.ref = "jdaEmojis" }
 jemoji = { module = "net.fellbaum:jemoji", version.ref = "jemoji" }
 jetbrainsAnnotations = { module = "org.jetbrains:annotations", version.ref = "jetbrainsAnnotations" }
