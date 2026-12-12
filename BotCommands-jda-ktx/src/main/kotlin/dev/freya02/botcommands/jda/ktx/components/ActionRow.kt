@@ -4,6 +4,7 @@ import net.dv8tion.jda.api.components.actionrow.ActionRow
 import net.dv8tion.jda.api.components.actionrow.ActionRowChildComponent
 import net.dv8tion.jda.api.components.buttons.Button
 import net.dv8tion.jda.api.components.buttons.ButtonStyle
+import net.dv8tion.jda.api.components.overflowmenu.OverflowMenuGroup
 import net.dv8tion.jda.api.entities.emoji.Emoji
 
 private val DUMMY_ROW = ActionRow.of(Button.success("id", "label"))
@@ -19,6 +20,52 @@ class InlineActionRow : InlineComponent {
         }
 
     val components = mutableListOf<ActionRowChildComponent>()
+
+    /**
+     * Small button-looking component with three dots, displays a pop-up with items when clicked.
+     * See [OverflowMenu][net.dv8tion.jda.api.components.overflowmenu.OverflowMenu].
+     *
+     * This requires [Components V2][net.dv8tion.jda.api.utils.messages.MessageRequest.useComponentsV2] to be enabled.
+     *
+     * The constructed group is added automatically.
+     *
+     * @param groups   The groups of the overflow menu
+     * @param uniqueId Unique identifier of this component
+     * @param block    Lambda allowing further configuration
+     */
+    inline fun overflowMenu(
+        vararg groups: OverflowMenuGroup,
+        uniqueId: Int = -1,
+        block: InlineOverflowMenu.() -> Unit
+    ) {
+        this.components += OverflowMenu(uniqueId) {
+            this.groups += groups
+            block()
+        }
+    }
+
+    /**
+     * Small button-looking component with three dots, displays a pop-up with items when clicked.
+     * See [OverflowMenu][net.dv8tion.jda.api.components.overflowmenu.OverflowMenu].
+     *
+     * This requires [Components V2][net.dv8tion.jda.api.utils.messages.MessageRequest.useComponentsV2] to be enabled.
+     *
+     * The constructed group is added automatically.
+     *
+     * @param groups   The groups of the overflow menu
+     * @param uniqueId Unique identifier of this component
+     * @param block    Lambda allowing further configuration
+     */
+    inline fun overflowMenu(
+        groups: Collection<OverflowMenuGroup> = emptyList(),
+        uniqueId: Int = -1,
+        block: InlineOverflowMenu.() -> Unit
+    ) {
+        this.components += OverflowMenu(uniqueId) {
+            this.groups += groups
+            block()
+        }
+    }
 
     fun linkButton(url: String, label: String? = null, emoji: Emoji? = null, disabled: Boolean = false) {
         components += Button.of(ButtonStyle.LINK, url, label, emoji).withDisabled(disabled)
