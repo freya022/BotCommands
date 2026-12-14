@@ -17,5 +17,5 @@ internal object ModalColorResolver :
         option: ModalOption,
         event: ModalEvent,
         modalMapping: ModalMapping,
-    ): Color = modalMapping.asColor
+    ): Color? = modalMapping.asColor
 }
