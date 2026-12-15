@@ -9,6 +9,7 @@ internal fun Any.checkInit(name: String): Nothing {
     error("Unreachable")
 }
 
+@IgnorableReturnValue
 internal fun <T : Any> T?.checkInit(name: String): T {
     if (this == null) throw ComponentConfigurationException("$name is not initialized")
     return this

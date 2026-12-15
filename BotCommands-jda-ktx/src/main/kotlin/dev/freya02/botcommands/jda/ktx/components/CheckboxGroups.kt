@@ -26,6 +26,7 @@ fun CheckboxGroupOption(
  * @param description The description of this option, see [CheckboxGroupOption.withDescription]
  * @param default     Whether this option is selected by default
  */
+@IgnorableReturnValue
 fun CheckboxGroup.Builder.option(
     label: String,
     value: String,

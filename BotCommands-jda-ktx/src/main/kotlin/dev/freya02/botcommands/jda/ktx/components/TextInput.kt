@@ -123,4 +123,5 @@ inline fun TextInput(
 /**
  * Sets the minimum and maximum required length on this TextInput component.
  */
+@IgnorableReturnValue
 fun TextInput.Builder.setRequiredRange(range: IntRange) = setRequiredRange(range.first, range.last)

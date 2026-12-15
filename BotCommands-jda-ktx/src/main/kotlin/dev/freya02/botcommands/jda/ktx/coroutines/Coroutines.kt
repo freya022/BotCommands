@@ -13,11 +13,13 @@ import kotlin.coroutines.resumeWithException
 /**
  * Suspends until the REST request is finished and returns the result.
  */
+@IgnorableReturnValue
 suspend fun <T> RestAction<T>.await(): T = submit(true).await()
 
 /**
  * Suspends until the gateway request is finished and returns the result.
  */
+@IgnorableReturnValue
 suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { cont ->
     cont.invokeOnCancellation { cancel() }
     onSuccess { r -> cont.resume(r) }
