@@ -25,6 +25,9 @@ import io.github.freya022.botcommands.internal.core.exceptions.internalErrorMess
 import io.github.freya022.botcommands.internal.utils.asScopeString
 import io.github.freya022.botcommands.internal.utils.rethrowAt
 import io.github.oshai.kotlinlogging.KotlinLogging
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import net.dv8tion.jda.api.entities.Guild
 import net.dv8tion.jda.api.exceptions.ParsingException
 import net.dv8tion.jda.api.interactions.commands.Command
@@ -288,6 +291,9 @@ internal class ApplicationCommandsUpdater private constructor(
         } catch (e: Exception) {
             logger.error(e) {
                 "An exception occurred while saving ${guild.asScopeString().substringBefore(" scope")} commands with $commandsCache"
+            }
+            if (e is CancellationException) {
+                currentCoroutineContext().ensureActive()
             }
         }
     }
