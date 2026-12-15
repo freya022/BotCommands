@@ -2,8 +2,6 @@ plugins {
     id("kotlin-conventions")
 }
 
-// The root project script is used to produce an aggregated POM
-
 dependencies {
     testImplementation(libs.jda)
     testImplementation(projects.botCommandsCore)
