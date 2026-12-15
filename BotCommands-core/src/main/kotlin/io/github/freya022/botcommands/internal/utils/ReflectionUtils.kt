@@ -14,7 +14,6 @@ import kotlin.reflect.full.declaredMemberFunctions
 import kotlin.reflect.full.declaredMemberProperties
 import kotlin.reflect.full.superclasses
 import kotlin.reflect.jvm.*
-import kotlin.reflect.jvm.internal.impl.descriptors.ClassKind
 
 object ReflectionUtils {
     private val reflectedMap: MutableMap<KFunction<*>, KFunction<*>> = ConcurrentHashMap()
@@ -101,7 +100,7 @@ object ReflectionUtils {
         }
 
     val KProperty<*>.declaringClass: KClass<*>
-        get() = (ReflectionMetadataAccessor.getDeclaringClass(this) as? KClass<*>)
+        get() = container as? KClass<*>
             ?: javaGetter?.declaringClass?.kotlin
             ?: javaField?.declaringClass?.kotlin
             ?: throwInternal("Cannot find declaring class of '$this'")
@@ -146,11 +145,8 @@ object ReflectionUtils {
     }
 }
 
-internal val KClass<*>.kind: ClassKind
-    get() = ReflectionMetadataAccessor.getClassKind(this)
-
 internal val KClass<*>.isObject: Boolean
-    get() = kind == ClassKind.OBJECT
+    get() = ReflectionMetadataAccessor.isObject(this)
 
 fun KParameter.findDeclarationName(): String =
     name ?: throwArgument("Parameter '$this' does not have any name information, please add the compiler options to include those (see wiki or readme)")
