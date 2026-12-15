@@ -26,6 +26,7 @@ fun RadioGroupOption(
  * @param description The description of this option, see [RadioGroupOption.withDescription]
  * @param default     Whether this option is selected by default
  */
+@IgnorableReturnValue
 fun RadioGroup.Builder.option(
     label: String,
     value: String,
