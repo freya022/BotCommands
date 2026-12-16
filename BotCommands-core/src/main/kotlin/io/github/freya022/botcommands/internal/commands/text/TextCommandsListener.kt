@@ -87,7 +87,7 @@ internal class TextCommandsListener internal constructor(
 
     private suspend fun handleTextCommands(event: MessageReceivedEvent, content: String) {
         val isNotOwner = event.author !in context.botOwners
-        val (commandInfo: TextCommandInfoImpl, args: String) = findCommandWithArgs(content, isNotOwner) ?: let {
+        val (commandInfo: TextCommandInfoImpl = command, args: String) = findCommandWithArgs(content, isNotOwner) ?: let {
             // At this point no top level command was found,
             // if a subcommand wasn't matched, it would simply appear in the args
             onCommandNotFound(event, content.substringBefore(' '))

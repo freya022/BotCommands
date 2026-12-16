@@ -142,7 +142,7 @@ internal class ComponentController(
     }
 
     suspend fun deleteComponentsById(ids: Collection<Int>, throwTimeouts: Boolean) {
-        componentRepository.deleteComponentsById(ids).forEach { (val componentId, val ephemeralComponentHandlerId, val ephemeralTimeoutHandlerId) ->
+        componentRepository.deleteComponentsById(ids).forEach { (componentId, ephemeralComponentHandlerId, ephemeralTimeoutHandlerId) ->
             ephemeralComponentHandlerId?.let { ephemeralComponentHandlers.remove(it) }
             ephemeralTimeoutHandlerId?.let { ephemeralTimeoutHandlers.remove(it) }
             timeoutManager.removeTimeouts(componentId, throwTimeouts)

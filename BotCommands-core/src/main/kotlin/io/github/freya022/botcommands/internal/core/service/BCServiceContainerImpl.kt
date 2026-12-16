@@ -68,7 +68,7 @@ internal class BCServiceContainerImpl internal constructor(
         val providerError = providerResult.serviceError
 
         if (providerError != null) {
-            (val errorType, val errorMessage) = providerError
+            val (errorType, errorMessage) = providerError
             if (errorType == NON_UNIQUE_PROVIDERS) {
                 logger.debug { errorMessage }
             } else {

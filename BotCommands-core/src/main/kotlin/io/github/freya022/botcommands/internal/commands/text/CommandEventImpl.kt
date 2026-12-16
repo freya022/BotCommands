@@ -134,7 +134,7 @@ internal class CommandEventImpl private constructor(
             RichTextFinder(argumentsStr, true, false, true, false)
                 .normalMentionMap
                 .values
-                .forEach { (val substring, val type) ->
+                .forEach { (substring, type) ->
                     processText(arguments, event.guild, substring, type)
                 }
 
