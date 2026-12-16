@@ -300,12 +300,12 @@ internal class ApplicationCommandsUpdater private constructor(
 
     private fun Collection<CommandData>.toJsonBytes(): ByteArray = DataArray.fromCollection(this).toJson()
 
-    companion object {
-        fun ofGlobal(context: BContextImpl, manager: GlobalApplicationCommandManager): ApplicationCommandsUpdater {
+    companion {
+        internal fun ofGlobal(context: BContextImpl, manager: GlobalApplicationCommandManager): ApplicationCommandsUpdater {
             return ApplicationCommandsUpdater(context, null, manager)
         }
 
-        fun ofGuild(context: BContextImpl, guild: Guild, manager: GuildApplicationCommandManager): ApplicationCommandsUpdater {
+        internal fun ofGuild(context: BContextImpl, guild: Guild, manager: GuildApplicationCommandManager): ApplicationCommandsUpdater {
             return ApplicationCommandsUpdater(context, guild, manager)
         }
     }

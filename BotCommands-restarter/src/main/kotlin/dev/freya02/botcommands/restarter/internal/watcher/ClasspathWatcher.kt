@@ -188,9 +188,8 @@ internal class ClasspathWatcher private constructor() {
         }
     }
 
-    internal companion object {
-        internal lateinit var instance: ClasspathWatcher
-            private set
+    companion {
+        private lateinit var instance: ClasspathWatcher
 
         @Synchronized
         internal fun initialize() {

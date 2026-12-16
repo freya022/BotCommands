@@ -166,7 +166,7 @@ internal class ChannelResolverFactory(private val context: BContext) : Parameter
                 .getOrThrow()
         }
 
-        private companion object {
+        companion {
             private val channelPattern = Pattern.compile("<#(\\d+)>|(\\d+)")
             private val logger = KotlinLogging.logger { }
         }

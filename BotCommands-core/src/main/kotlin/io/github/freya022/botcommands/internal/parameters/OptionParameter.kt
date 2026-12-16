@@ -29,7 +29,7 @@ internal class OptionParameter internal constructor(
     internal val executableFunction = executableFunction.reflectReference()
     internal val executableParameter = this.executableFunction.nonInstanceParameters.first { it.findDeclarationName() == executableParameterName }
 
-    internal companion object {
+    companion {
         internal fun fromSelfAggregate(commandFunction: KFunction<*>, parameterName: String) =
             SingleAggregatorParameter(commandFunction, parameterName).toOptionParameter(commandFunction, parameterName)
     }

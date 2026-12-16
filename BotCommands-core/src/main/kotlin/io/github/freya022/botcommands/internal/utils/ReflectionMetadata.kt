@@ -61,7 +61,7 @@ internal class ReflectionMetadata(
         return methodMetadataMap[executable]
     }
 
-    internal companion object {
+    companion {
 
         private var _instance: ReflectionMetadata? = null
         internal val instance: ReflectionMetadata
@@ -356,7 +356,7 @@ private class ReflectionMetadataScanner private constructor(
     private val Executable.isSuspend: Boolean
         get() = parameters.any { it.type == Continuation::class.java }
 
-    companion object {
+    companion {
         fun scan(
             config: BConfig,
             bootstrap: BotCommandsBootstrap,

@@ -16,7 +16,6 @@ import io.github.freya022.botcommands.api.emojis.exceptions.EmojiAlreadyExistsEx
 import io.github.freya022.botcommands.api.emojis.exceptions.NoEmojiResourceException
 import io.github.freya022.botcommands.api.emojis.exceptions.NonUniqueEmojiResourceException
 import io.github.freya022.botcommands.api.emojis.exceptions.OutOfAppEmojisException
-import io.github.freya022.botcommands.internal.emojis.AppEmojisLoader.Companion.register
 import io.github.freya022.botcommands.internal.utils.*
 import io.github.oshai.kotlinlogging.KotlinLogging
 import net.dv8tion.jda.api.JDA
@@ -222,13 +221,12 @@ internal class AppEmojisLoader internal constructor(
     // Identifier is the field name for annotation usages, UUID for "manual" registration
     private data class LoadRequest(val basePath: String, val assetPattern: String, val emojiName: String, val identifier: String)
 
-    internal companion object {
+    companion {
 
         // This has to be a getter so we can mock this property
         internal val maxAppEmojis get() = ApplicationEmoji.MAX_APPLICATION_EMOJIS
 
-        internal var loaded = false
-            private set
+        private var loaded = false
         private val toLoadEmojiNames = hashSetOf<String>()
         private val toLoadIdentifiers = hashSetOf<String>()
         private val toLoad = arrayListOf<LoadRequest>()

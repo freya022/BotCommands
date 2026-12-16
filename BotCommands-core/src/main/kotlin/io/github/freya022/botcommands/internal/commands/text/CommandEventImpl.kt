@@ -114,7 +114,7 @@ internal class CommandEventImpl private constructor(
         throw BadIdException()
     }
 
-    companion object {
+    companion {
         private val idRegex = Regex("(\\d+)")
 
         private operator fun RichText.component1(): String = substring

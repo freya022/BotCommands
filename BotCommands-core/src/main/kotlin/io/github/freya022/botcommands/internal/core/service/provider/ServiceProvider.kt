@@ -72,7 +72,7 @@ internal sealed interface ServiceProvider : Comparable<ServiceProvider> {
         return providerKey.compareTo(other.providerKey)
     }
 
-    companion object {
+    companion {
         internal val nullServiceError = ErrorType.UNKNOWN.toError("Returning a sentinel service error is impossible")
     }
 }

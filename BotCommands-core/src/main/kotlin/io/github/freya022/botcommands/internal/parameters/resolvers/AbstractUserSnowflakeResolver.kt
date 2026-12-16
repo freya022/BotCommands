@@ -113,7 +113,7 @@ internal sealed class AbstractUserSnowflakeResolver<T : AbstractUserSnowflakeRes
 
     protected abstract fun transformEntities(user: User, member: Member?): R?
 
-    internal companion object {
+    companion {
         internal val userMentionPattern = Pattern.compile("<@(\\d+)>|(\\d+)")
     }
 }
