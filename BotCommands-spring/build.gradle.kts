@@ -1,5 +1,7 @@
 import dev.freya02.botcommands.plugins.configureJarArtifact
 import dev.freya02.botcommands.utils.registerSpringFrameworkDocs
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 
 plugins {
     id("kotlin-conventions")
@@ -33,6 +35,13 @@ dependencies {
     api(libs.springBoot.autoconfigure)
 
     compileOnly(libs.springBoot.devtools)
+}
+
+kotlin {
+    compilerOptions {
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
+        returnValueCheckerMode = ReturnValueCheckerMode.Full
+    }
 }
 
 dokka {
