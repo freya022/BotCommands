@@ -33,7 +33,7 @@ internal typealias ProviderName = String
 internal typealias Instance = Any
 
 // Don't use TimedValue as it is nullable
-internal data class TimedInstantiation<R : Instance>(val instance: R, val duration: Duration)
+internal class TimedInstantiation<R : Instance>(val instance: R, val duration: Duration)
 
 internal sealed interface ServiceProvider : Comparable<ServiceProvider> {
     val name: String

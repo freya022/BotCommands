@@ -59,7 +59,7 @@ internal abstract class AbstractMessageSourceFactory<out T : IMessageSource> @Dy
         return MessageSourceGenerator.instantiate(sourceHandle, messageSourceContext)
     }
 
-    internal data class Params(
+    internal class Params(
         internal val localizationService: LocalizationService,
         internal val bundle: String,
         internal val locales: Set<Locale>,

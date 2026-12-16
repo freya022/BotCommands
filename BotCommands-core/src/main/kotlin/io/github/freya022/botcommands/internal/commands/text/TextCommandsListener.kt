@@ -56,7 +56,7 @@ internal class TextCommandsListener internal constructor(
     private val suggestionSupplier: TextSuggestionSupplier,
     private val helpCommand: IHelpCommand?
 ) {
-    private data class CommandWithArgs(val command: TextCommandInfoImpl, val args: String)
+    private class CommandWithArgs(val command: TextCommandInfoImpl, val args: String)
 
     private val scope = context.coroutineScopesConfig.textCommandsScope
     private val exceptionHandler = ExceptionHandler(context, logger)
