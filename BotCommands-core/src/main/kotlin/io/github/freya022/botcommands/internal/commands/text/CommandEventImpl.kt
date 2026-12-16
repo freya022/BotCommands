@@ -58,7 +58,7 @@ internal class CommandEventImpl private constructor(
     override fun <T : Any> nextArgument(clazz: Class<T>): T {
         if (arguments.isEmpty()) throw NoSuchElementException()
 
-        val o = arguments.removeFirst()
+        val o = arguments.removeAt(0)
         return when {
             clazz.isAssignableFrom(o.javaClass) -> o as T
             else -> throw NoSuchElementException()
@@ -72,7 +72,7 @@ internal class CommandEventImpl private constructor(
             throw NoIdException()
         }
 
-        val o = arguments.removeFirst()
+        val o = arguments.removeAt(0)
         for (c in classes) {
             if (c.isAssignableFrom(o.javaClass)) {
                 return o as T
