@@ -61,25 +61,26 @@ internal class ComponentTimeoutExecutor internal constructor(
                 }
             }
 
-            handlePersistentTimeout(descriptor, firstParameter, userData.iterator())
+            context(descriptor) {
+                handlePersistentTimeout(firstParameter, userData.iterator())
+            }
         } else if (componentTimeout is EphemeralTimeout) {
             componentTimeout.handler()
         }
     }
 
+    context(descriptor: TimeoutDescriptor<*>)
     private suspend fun handlePersistentTimeout(
-        descriptor: TimeoutDescriptor<*>,
         firstArgument: Any,
-        userDataIterator: Iterator<SerializedComponentData?>
+        userDataIterator: Iterator<SerializedComponentData?>,
     ): Boolean {
-        with(descriptor) {
-            val optionValues = parameters.mapOptions { option ->
-                if (tryInsertOption(option, this, userDataIterator) == InsertOptionResult.ABORT)
-                    return false
-            }
-
-            methodAccessor.callSuspend(parameters.mapFinalParameters(firstArgument, optionValues))
+        val optionValues = descriptor.parameters.mapOptions { option ->
+            if (tryInsertOption(option, this, userDataIterator) == InsertOptionResult.ABORT)
+                return false
         }
+
+        val _ = descriptor.methodAccessor.callSuspend(descriptor.parameters.mapFinalParameters(firstArgument, optionValues))
+
         return true
     }
 

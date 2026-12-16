@@ -24,7 +24,7 @@ object MethodAccessorTest {
             args.forEach { arg -> it.push(arg) }
         }
 
-        methodAccessor.callSuspend(args)
+        val _ = methodAccessor.callSuspend(args)
     }
 
     @MethodSource("testCallers")
@@ -35,7 +35,7 @@ object MethodAccessorTest {
             args.forEach { arg -> it.push(arg) }
         }
 
-        methodAccessor.callSuspend(args)
+        val _ = methodAccessor.callSuspend(args)
     }
 
     @JvmStatic

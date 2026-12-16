@@ -1,4 +1,6 @@
 import dev.freya02.botcommands.plugins.configureJarArtifact
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 
 plugins {
     id("kotlin-conventions")
@@ -13,6 +15,12 @@ dependencies {
     api(libs.jspecify)
 }
 
+kotlin {
+    compilerOptions {
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
+        returnValueCheckerMode = ReturnValueCheckerMode.Full
+    }
+}
 
 publishedProjectEnvironment {
     configureJarArtifact(
