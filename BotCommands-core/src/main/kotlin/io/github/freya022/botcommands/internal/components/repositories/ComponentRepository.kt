@@ -80,7 +80,7 @@ internal class ComponentRepository(
             return logger.warn { "Unexpected PostgreSQL driver version: $driverVersion ; skipping check" }
         }
 
-        val (major, minor, patch) = versionComponents
+        val [major, minor, patch] = versionComponents
         if (major > 42) return
         if (major == 42 && minor > 7) return
         if (major == 42 && minor == 7 && patch >= 5) return

@@ -164,7 +164,7 @@ object TextUtils {
      */
     @JvmStatic
     fun Map<TextCommandParameter, List<TextCommandOption>>.forEachUniqueOption(block: (option: TextCommandOption) -> Boolean) {
-        forEach { (parameter, commandOptions) ->
+        forEach { [parameter, commandOptions] ->
             for (commandOption in commandOptions) {
                 if (!block(commandOption)) {
                     return

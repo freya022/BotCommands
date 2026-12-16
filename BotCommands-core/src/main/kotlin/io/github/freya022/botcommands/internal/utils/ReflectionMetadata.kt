@@ -136,7 +136,7 @@ private class ReflectionMetadataScanner private constructor(
             .disableModuleScanning()
             .scan()
             .use { scan ->
-                val (libClasses, userClasses) = scan.allClasses.partition { it.isFromLib(libPackages) }
+                val [libClasses, userClasses] = scan.allClasses.partition { it.isFromLib(libPackages) }
                 libClasses
                     .filterLibraryClasses()
                     .filterClasses()

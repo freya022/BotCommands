@@ -105,7 +105,7 @@ internal class DefaultHelpCommand internal constructor(
         textCommandsContext.rootCommands
             .filter { it.getUsability(member, channel).isVisible }
             .groupByTo(TreeMap(String.CASE_INSENSITIVE_ORDER)) { it.category }
-            .forEach { (category, commands) ->
+            .forEach { [category, commands] ->
                 val commandListStr =
                     commands.joinToString("\n") { "**${it.name}** : ${it.description ?: "No description"}" }
                 builder.addField(category, commandListStr, false)

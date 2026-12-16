@@ -112,7 +112,7 @@ internal class ClasspathWatcher private constructor() {
     }
 
     private fun compareSnapshots() {
-        val hasChanges = snapshots.any { (directory, files) ->
+        val hasChanges = snapshots.any { [directory, files] ->
             val snapshot = directory.takeSnapshot()
 
             // Exclude deleted files so they don't count as being deleted again
@@ -202,6 +202,6 @@ internal class ClasspathWatcher private constructor() {
     }
 }
 
-private fun Path.takeSnapshot(): SourceFiles = walkFiles().associate { (it, attrs) ->
+private fun Path.takeSnapshot(): SourceFiles = walkFiles().associate { [it, attrs] ->
     it.relativeTo(this).pathString to SourceFile(attrs.lastModifiedTime().toInstant())
 }.let(::SourceFiles)

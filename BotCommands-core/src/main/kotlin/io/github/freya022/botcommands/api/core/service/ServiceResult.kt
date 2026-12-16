@@ -97,7 +97,7 @@ class ServiceError private constructor(
     }.trimEnd()
 
     private inline fun forEachExtra(block: (name: String, value: String) -> Unit) {
-        extra.forEach { (k, v) ->
+        extra.forEach { [k, v] ->
             val valueStr: String = when (v) {
                 is KFunction<*> -> v.shortSignature
                 is KClass<*> -> v.simpleNestedName

@@ -97,7 +97,7 @@ object ReflectionUtils {
             val refParameters = callableReference.nonInstanceParameters
             if (superParameters.size != refParameters.size) return@find false
 
-            return@find superParameters.zip(refParameters).all { (superParameter, refParameter) ->
+            return@find superParameters.zip(refParameters).all { [superParameter, refParameter] ->
                 superParameter.type.jvmErasure.isSubclassOf(refParameter.type.jvmErasure)
             }
         }

@@ -9,7 +9,6 @@ import io.github.freya022.botcommands.api.core.BContext
 import io.github.freya022.botcommands.api.core.utils.loggerOf
 import io.github.freya022.botcommands.api.localization.text.LocalizableTextCommand
 import io.github.freya022.botcommands.api.utils.RichTextFinder
-import io.github.freya022.botcommands.api.utils.RichTextFinder.RichText
 import io.github.freya022.botcommands.api.utils.RichTextType
 import io.github.freya022.botcommands.internal.commands.text.TextUtils.findEntity
 import io.github.freya022.botcommands.internal.utils.throwArgument
@@ -117,15 +116,12 @@ internal class CommandEventImpl private constructor(
     companion {
         private val idRegex = Regex("(\\d+)")
 
-        private operator fun RichText.component1(): String = substring
-
         private suspend fun tryGetId(mention: String, idToMentionableFunc: suspend (Long) -> IMentionable?): IMentionable? {
             return idRegex.find(mention)
                 ?.value
                 ?.toLong()
                 ?.let { idToMentionableFunc(it) }
         }
-        private operator fun RichText.component2(): RichTextType = type
 
         internal suspend fun create(
             context: BContext,
@@ -138,7 +134,7 @@ internal class CommandEventImpl private constructor(
             RichTextFinder(argumentsStr, true, false, true, false)
                 .normalMentionMap
                 .values
-                .forEach { (substring, type) ->
+                .forEach { (val substring, val type) ->
                     processText(arguments, event.guild, substring, type)
                 }
 
