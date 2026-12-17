@@ -1769,15 +1769,9 @@ private fun <C : IPersistentTimeoutableComponent<C>> C.timeoutWithClassCallable(
 }
 
 private fun findHandlerName(func: KFunction<*>): String {
-    val componentTimeoutAnnotation = func.findAnnotationRecursive<ComponentTimeoutHandler>()
-    val groupTimeoutAnnotation = func.findAnnotationRecursive<GroupTimeoutHandler>()
+    val rawHandlerName = func.findAnnotationRecursive<ComponentTimeoutHandler>()?.name
+        ?: func.findAnnotationRecursive<GroupTimeoutHandler>()?.name
+        ?: throwArgument(func, "Could not find ${annotationRef<ComponentTimeoutHandler>()} or ${annotationRef<GroupTimeoutHandler>()}")
 
-    if (componentTimeoutAnnotation != null && groupTimeoutAnnotation != null)
-        throwArgument(func, "Cannot have the same function with the two annotation")
-    else if (componentTimeoutAnnotation != null)
-        return FunctionQualifierUtils.getEffectiveName(componentTimeoutAnnotation.name, func)
-    else if (groupTimeoutAnnotation != null)
-        return FunctionQualifierUtils.getEffectiveName(groupTimeoutAnnotation.name, func)
-
-    throwArgument(func, "Could not find ${annotationRef<ComponentTimeoutHandler>()} or ${annotationRef<GroupTimeoutHandler>()}")
+    return FunctionQualifierUtils.getEffectiveName(rawHandlerName, func)
 }

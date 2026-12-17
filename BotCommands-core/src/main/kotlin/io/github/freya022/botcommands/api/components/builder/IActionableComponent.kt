@@ -1022,15 +1022,9 @@ private fun <C : IPersistentActionableComponent<C>> C.bindWithClassCallable(func
 }
 
 private fun findHandlerName(func: KFunction<*>): String {
-    val buttonAnnotation = func.findAnnotationRecursive<JDAButtonListener>()
-    val selectMenuAnnotation = func.findAnnotationRecursive<JDASelectMenuListener>()
+    val rawHandlerName = func.findAnnotationRecursive<JDAButtonListener>()?.name
+        ?: func.findAnnotationRecursive<JDASelectMenuListener>()?.name
+        ?: throwArgument(func, "Could not find ${annotationRef<JDAButtonListener>()} or ${annotationRef<JDASelectMenuListener>()}")
 
-    if (buttonAnnotation != null && selectMenuAnnotation != null)
-        throwArgument(func, "Cannot have the same function with the two annotation")
-    else if (buttonAnnotation != null)
-        return FunctionQualifierUtils.getEffectiveName(buttonAnnotation.name, func)
-    else if (selectMenuAnnotation != null)
-        return FunctionQualifierUtils.getEffectiveName(selectMenuAnnotation.name, func)
-
-    throwArgument(func, "Could not find ${annotationRef<JDAButtonListener>()} or ${annotationRef<JDASelectMenuListener>()}")
+    return FunctionQualifierUtils.getEffectiveName(rawHandlerName, func)
 }
