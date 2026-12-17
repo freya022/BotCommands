@@ -50,7 +50,7 @@ internal class ComponentHandlerExecutor internal constructor(
 
             if (userData.size != descriptor.optionSize) {
                 // This is on debug as this is supposed to happen only in development
-                // Or if a user clicked on an old incompatible button,
+                // Or if a user clicked on an old incompatible component,
                 // in which case the developer can enable debug logs if complained about
                 logger.debug {
                     """

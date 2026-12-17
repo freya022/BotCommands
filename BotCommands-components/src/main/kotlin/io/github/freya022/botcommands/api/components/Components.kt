@@ -18,7 +18,7 @@ import kotlin.time.toKotlinDuration
  *  - Have timeouts, a default timeout can be configured,
  *  which can be overridden, or set by the `timeout` methods.
  *  - Have handlers
- *  - Have constraints (checks before the button can be used)
+ *  - Have constraints (checks before the component can be used)
  *
  * Except component groups which can only have their timeout configured,
  * their default timeouts are the same as components.

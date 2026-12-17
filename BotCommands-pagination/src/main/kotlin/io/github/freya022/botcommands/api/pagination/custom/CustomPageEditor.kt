@@ -12,8 +12,8 @@ fun interface CustomPageEditor<T> {
      * Edits the page being created.
      *
      * You can also use the paginator instance to:
-     * - Modify the pagination's state when a button is triggered
-     * - Delete the pagination, cancel the timeout and clean up the components when a button is clicked
+     * - Modify the pagination's state when a component is triggered
+     * - Delete the pagination, cancel the timeout and clean up the components when a component is clicked
      *
      * @param paginator    The paginator instance this is for
      * @param builder      The [MessageCreateBuilder] for the current page

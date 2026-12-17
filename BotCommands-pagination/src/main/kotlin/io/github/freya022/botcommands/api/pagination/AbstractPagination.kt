@@ -148,17 +148,17 @@ abstract class AbstractPagination<T : AbstractPagination<T>> protected construct
     }
 
     /**
-     * Cleans up the button IDs used in this paginator
+     * Cleans up the component IDs used in this paginator
      *
-     * This will remove every stored button ID, even then buttons you included yourself
+     * This will remove every stored component ID, even then buttons you included yourself
      */
     @JvmName("cleanup")
     fun cleanupJava() = runBlocking { cleanup() }
 
     /**
-     * Cleans up the button IDs used in this paginator
+     * Cleans up the component IDs used in this paginator
      *
-     * This will remove every stored button ID, even then buttons you included yourself
+     * This will remove every stored component ID, even then buttons you included yourself
      */
     @JvmSynthetic
     suspend fun cleanup() {
