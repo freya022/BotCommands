@@ -35,11 +35,11 @@ internal sealed class AbstractButtonBuilder<T : ButtonBuilder<T>>(
         built = true
 
         return componentController.withNewComponent(this) { internalId, componentId ->
-            ButtonImpl(
-                componentController,
-                internalId,
-                JDAButton.of(style, componentId, label, emoji).withDisabled(disabled)
-            )
+            var jdaButton = JDAButton.of(style, componentId, label, emoji)
+            if (disabled) {
+                jdaButton = jdaButton.asDisabled()
+            }
+            ButtonImpl(componentController, internalId, jdaButton)
         }
     }
 }
