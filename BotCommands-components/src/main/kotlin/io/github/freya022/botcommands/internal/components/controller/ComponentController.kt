@@ -60,8 +60,8 @@ internal class ComponentController(
     private suspend fun scheduleExistingTimeouts() {
         componentRepository
             .getPersistentComponentTimeouts()
-            .forEach {
-                timeoutManager.scheduleTimeout(it.componentId, it.instant)
+            .forEach { (componentId, expirationTimestamp) ->
+                timeoutManager.scheduleTimeout(componentId, expirationTimestamp)
             }
     }
 

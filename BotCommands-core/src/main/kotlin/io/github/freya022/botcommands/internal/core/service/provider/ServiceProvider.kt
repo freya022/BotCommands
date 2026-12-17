@@ -37,9 +37,6 @@ internal value class TimedInstantiation<R : Instance> private constructor(privat
     val instance: R get() = value.value
     val duration: Duration get() = value.duration
 
-    operator fun component1() = instance
-    operator fun component2() = duration
-
     companion {
         inline fun <R : Instance> of(block: () -> R): TimedInstantiation<R> {
             return TimedInstantiation(measureTimedValue(block))
