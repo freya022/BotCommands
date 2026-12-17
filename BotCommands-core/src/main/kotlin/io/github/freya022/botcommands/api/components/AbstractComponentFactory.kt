@@ -36,7 +36,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmName("deleteComponents")
@@ -45,7 +45,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmSynthetic
@@ -54,7 +54,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmName("deleteComponents")
@@ -63,7 +63,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmSynthetic
@@ -73,7 +73,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmName("deleteJdaComponents")
@@ -82,7 +82,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmSynthetic
@@ -91,7 +91,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmName("deleteJdaComponents")
@@ -100,7 +100,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmSynthetic
@@ -115,7 +115,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmName("deleteRows")
@@ -124,7 +124,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmSynthetic
@@ -151,7 +151,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmName("deleteComponentsByIds")
@@ -160,7 +160,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmSynthetic
@@ -169,7 +169,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmName("deleteComponentsByIds")
@@ -178,7 +178,7 @@ abstract class AbstractComponentFactory internal constructor(
     /**
      * Removes the component data stored by the framework of the provided components.
      *
-     * Further button clicks will be rejected, timeouts will be canceled,
+     * Further component interactions will be rejected, timeouts will be canceled,
      * and components from the same group will also be deleted according to the [timeout][ITimeoutableComponent.timeout] documentation.
      */
     @JvmSynthetic
