@@ -44,9 +44,6 @@ class ServiceError private constructor(
             ServiceResult.fail<T>(toError(errorMessage, extraMessage, failedFunction, nestedError, siblingErrors, extra))
     }
 
-    operator fun component1() = errorType
-    operator fun component2() = errorMessage
-
     fun withErrorType(errorType: ErrorType): ServiceError =
         ServiceError(errorType, errorMessage, nestedError, siblingErrors, extra)
 
