@@ -2,7 +2,6 @@ package io.github.freya022.botcommands.internal.components.timeout
 
 import io.github.freya022.botcommands.api.components.annotations.ComponentTimeoutHandler
 import io.github.freya022.botcommands.api.components.annotations.RequiresComponents
-import io.github.freya022.botcommands.api.components.annotations.getEffectiveName
 import io.github.freya022.botcommands.api.components.data.ComponentTimeoutData
 import io.github.freya022.botcommands.api.core.service.annotations.BService
 import io.github.freya022.botcommands.api.core.utils.findAnnotationRecursive
@@ -11,6 +10,7 @@ import io.github.freya022.botcommands.internal.core.reflection.toMemberParamFunc
 import io.github.freya022.botcommands.internal.core.requiredFilter
 import io.github.freya022.botcommands.internal.core.service.FunctionAnnotationsMap
 import io.github.freya022.botcommands.internal.utils.FunctionFilter
+import io.github.freya022.botcommands.internal.utils.FunctionQualifierUtils
 
 @BService
 @RequiresComponents
@@ -21,8 +21,12 @@ internal class ComponentTimeoutHandlers(context: BContextImpl, functionAnnotatio
             .requiredFilter(FunctionFilter.firstArg(ComponentTimeoutData::class))
             .associate {
                 val function = it.function
-                val annotation = function.findAnnotationRecursive<ComponentTimeoutHandler>()!!
-                annotation.getEffectiveName(function) to TimeoutDescriptor(context, it.toMemberParamFunction<ComponentTimeoutData>(), ComponentTimeoutData::class)
+                val componentTimeoutHandler = function.findAnnotationRecursive<ComponentTimeoutHandler>()!!
+
+                val effectiveName = FunctionQualifierUtils.getEffectiveName(componentTimeoutHandler.name, function)
+                val descriptor = TimeoutDescriptor(context, it.toMemberParamFunction<ComponentTimeoutData>(), ComponentTimeoutData::class)
+
+                effectiveName to descriptor
             }
 
     override operator fun get(handlerName: String) = map[handlerName]
