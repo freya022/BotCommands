@@ -3,7 +3,6 @@ package io.github.freya022.botcommands.internal.components.handler
 import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
 import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
 import io.github.freya022.botcommands.api.components.annotations.RequiresComponents
-import io.github.freya022.botcommands.api.components.annotations.getEffectiveName
 import io.github.freya022.botcommands.api.components.event.ButtonEvent
 import io.github.freya022.botcommands.api.components.event.EntitySelectEvent
 import io.github.freya022.botcommands.api.components.event.StringSelectEvent
@@ -12,10 +11,7 @@ import io.github.freya022.botcommands.api.core.utils.findAnnotationRecursive
 import io.github.freya022.botcommands.internal.core.BContextImpl
 import io.github.freya022.botcommands.internal.core.requiredFilter
 import io.github.freya022.botcommands.internal.core.service.FunctionAnnotationsMap
-import io.github.freya022.botcommands.internal.utils.FunctionFilter
-import io.github.freya022.botcommands.internal.utils.rethrowAt
-import io.github.freya022.botcommands.internal.utils.shortSignature
-import io.github.freya022.botcommands.internal.utils.throwArgument
+import io.github.freya022.botcommands.internal.utils.*
 import net.dv8tion.jda.api.events.interaction.component.GenericSelectMenuInteractionEvent
 
 @BService
@@ -29,7 +25,7 @@ internal class ComponentHandlerContainer(context: BContextImpl, functionAnnotati
             .requiredFilter(FunctionFilter.nonStatic())
             .requiredFilter(FunctionFilter.firstArg(ButtonEvent::class))
             .forEach {
-                val handlerName = it.function.findAnnotationRecursive<JDAButtonListener>()!!.getEffectiveName(it.function)
+                val handlerName = FunctionQualifierUtils.getEffectiveName(it.function.findAnnotationRecursive<JDAButtonListener>()!!.name, it.function)
 
                 val descriptor = try {
                     ComponentDescriptor(context, it.function, ButtonEvent::class)
@@ -46,7 +42,7 @@ internal class ComponentHandlerContainer(context: BContextImpl, functionAnnotati
             .requiredFilter(FunctionFilter.nonStatic())
             .requiredFilter(FunctionFilter.firstArg(StringSelectEvent::class, EntitySelectEvent::class))
             .forEach {
-                val handlerName = it.function.findAnnotationRecursive<JDASelectMenuListener>()!!.getEffectiveName(it.function)
+                val handlerName = FunctionQualifierUtils.getEffectiveName(it.function.findAnnotationRecursive<JDASelectMenuListener>()!!.name, it.function)
 
                 val oldDescriptor = try {
                     selectMap.put(handlerName, ComponentDescriptor(context, it.function, GenericSelectMenuInteractionEvent::class))

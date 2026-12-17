@@ -6,7 +6,6 @@ import io.github.freya022.botcommands.api.components.ComponentInteractionFilter
 import io.github.freya022.botcommands.api.components.annotations.ComponentData
 import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
 import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
-import io.github.freya022.botcommands.api.components.annotations.getEffectiveName
 import io.github.freya022.botcommands.api.components.ratelimit.ComponentRateLimitReference
 import io.github.freya022.botcommands.api.components.serialization.annotations.SerializableComponentData
 import io.github.freya022.botcommands.api.core.BContext
@@ -15,6 +14,7 @@ import io.github.freya022.botcommands.api.core.utils.findAnnotationRecursive
 import io.github.freya022.botcommands.api.core.utils.isSubclassOf
 import io.github.freya022.botcommands.api.core.utils.simpleNestedName
 import io.github.freya022.botcommands.api.parameters.resolvers.ComponentParameterResolver
+import io.github.freya022.botcommands.internal.utils.FunctionQualifierUtils
 import io.github.freya022.botcommands.internal.utils.annotationRef
 import io.github.freya022.botcommands.internal.utils.javaMethodInternal
 import io.github.freya022.botcommands.internal.utils.throwArgument
@@ -1028,9 +1028,9 @@ private fun findHandlerName(func: KFunction<*>): String {
     if (buttonAnnotation != null && selectMenuAnnotation != null)
         throwArgument(func, "Cannot have the same function with the two annotation")
     else if (buttonAnnotation != null)
-        return buttonAnnotation.getEffectiveName(func)
+        return FunctionQualifierUtils.getEffectiveName(buttonAnnotation.name, func)
     else if (selectMenuAnnotation != null)
-        return selectMenuAnnotation.getEffectiveName(func)
+        return FunctionQualifierUtils.getEffectiveName(selectMenuAnnotation.name, func)
 
     throwArgument(func, "Could not find ${annotationRef<JDAButtonListener>()} or ${annotationRef<JDASelectMenuListener>()}")
 }

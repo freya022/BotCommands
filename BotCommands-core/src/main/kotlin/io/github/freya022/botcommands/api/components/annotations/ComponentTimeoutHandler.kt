@@ -5,8 +5,6 @@ import io.github.freya022.botcommands.api.components.builder.timeoutWith
 import io.github.freya022.botcommands.api.components.data.ComponentTimeoutData
 import io.github.freya022.botcommands.api.core.options.annotations.Aggregate
 import io.github.freya022.botcommands.api.core.service.annotations.BService
-import io.github.freya022.botcommands.internal.utils.ReflectionUtils.declaringClass
-import kotlin.reflect.KFunction
 
 /**
  * Declares this function as a component timeout handler with the given name.
@@ -36,7 +34,3 @@ annotation class ComponentTimeoutHandler(
      */
     @get:JvmName("value") val name: String = ""
 )
-
-internal fun ComponentTimeoutHandler.getEffectiveName(func: KFunction<*>): String {
-    return name.ifBlank { "${func.declaringClass.qualifiedName}.${func.name}" }
-}
