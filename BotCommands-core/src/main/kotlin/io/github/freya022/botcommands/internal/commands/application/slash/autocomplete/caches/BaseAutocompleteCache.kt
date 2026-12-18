@@ -44,7 +44,7 @@ internal sealed class BaseAutocompleteCache(cacheInfo: AutocompleteCacheInfo) : 
         )
     }
 
-    companion object {
+    companion {
         private fun getEntityCacheFunction(flag: Boolean, func: EntityCacheFunction): EntityCacheFunction = when {
             flag -> func
             else -> { _ -> 0 }

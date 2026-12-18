@@ -384,7 +384,7 @@ class BApplicationConfigBuilder internal constructor() : BApplicationConfigProps
             override val cache = this@BApplicationConfigBuilder.cache?.build()
             override val forceGuildCommands = this@BApplicationConfigBuilder.forceGuildCommands
             override val baseNameToLocalesMap =
-                this@BApplicationConfigBuilder.baseNameToLocalesMap.mapValues { (_, v) -> v.toImmutableList() }
+                this@BApplicationConfigBuilder.baseNameToLocalesMap.mapValues { [_, v] -> v.toImmutableList() }
                     .unmodifiableView()
             override val logMissingLocalizationKeys = this@BApplicationConfigBuilder.logMissingLocalizationKeys
         }

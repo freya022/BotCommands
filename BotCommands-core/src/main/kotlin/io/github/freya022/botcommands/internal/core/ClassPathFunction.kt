@@ -19,9 +19,6 @@ internal sealed class ClassPathFunction {
     abstract val function: KFunction<*>
     abstract val methodAccessor: MethodAccessor<*>
 
-    operator fun component1() = instance
-    operator fun component2() = function
-
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is ClassPathFunction) return false

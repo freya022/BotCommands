@@ -21,7 +21,7 @@ import javax.annotation.CheckReturnValue
  *     suspend fun onSlashSelectRole(event: GuildSlashEvent, selectMenus: SelectMenus) {
  *         val randomNumber = Random.nextLong()
  *         val roleMenu = selectMenus.entitySelectMenu(SelectTarget.ROLE).persistent {
- *             // Make sure only the caller can use the button
+ *             // Make sure only the caller can use the menu
  *             constraints += event.user
  *
  *             // In Kotlin, you can use callable references,
@@ -65,7 +65,7 @@ import javax.annotation.CheckReturnValue
  *                     .await()
  *             }
  *
- *             // Disables this button after 10 seconds
+ *             // Disables this select menu after 10 seconds
  *             timeout(10.seconds) {
  *                 val newRow = ActionRow.of(temporarySelectMenu.asDisabled())
  *                 event.hook.editOriginalComponents(newRow).await() // Coroutines!
@@ -138,7 +138,7 @@ import javax.annotation.CheckReturnValue
  *                             .setEphemeral(true)
  *                             .queue();
  *                 })
- *                 // Disables this button after 10 seconds
+ *                 // Disables this select menu after 10 seconds
  *                 .timeout(Duration.ofSeconds(10), () -> {
  *                     final var newRow = ActionRow.of(temporarySelectMenuRef.get().asDisabled());
  *                     event.getHook().editOriginalComponents(newRow).queue();

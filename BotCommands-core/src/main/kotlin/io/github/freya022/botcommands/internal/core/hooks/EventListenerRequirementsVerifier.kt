@@ -39,8 +39,7 @@ internal class EventListenerRequirementsVerifierImpl(
     private val customEventRequirementsProviders: List<CustomEventRequirementsProvider>,
 ) : EventListenerRequirementsVerifier {
 
-    private companion object {
-
+    companion {
         private val logger = KotlinLogging.logger { }
     }
 

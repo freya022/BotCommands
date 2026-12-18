@@ -37,7 +37,7 @@ internal sealed interface SlashCommandMetadata : RootAnnotatedApplicationCommand
             val subcommands: MutableList<SlashFunctionMetadata> = arrayListOf()
             val subcommandGroups: MutableMap<String, SubcommandGroup.Builder> = hashMapOf()
 
-            fun build() = Grouped(annotation, metadata, subcommands.toImmutableList(), subcommandGroups.mapValues { (_, builder) -> builder.build() })
+            fun build() = Grouped(annotation, metadata, subcommands.toImmutableList(), subcommandGroups.mapValues { [_, builder] -> builder.build() })
         }
 
         internal class SubcommandGroup private constructor(val name: String, val properties: Properties, val subcommands: List<SlashFunctionMetadata>) {

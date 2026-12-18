@@ -13,6 +13,7 @@ import io.github.freya022.botcommands.api.core.messages.BotCommandsMessages
 import io.github.freya022.botcommands.api.core.messages.BotCommandsMessagesFactory
 import io.github.freya022.botcommands.api.core.service.getService
 import io.github.freya022.botcommands.api.core.utils.namedDefaultScope
+import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import net.dv8tion.jda.api.entities.channel.middleman.GuildChannel
@@ -30,6 +31,8 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.nanoseconds
 
 private val deleteScope = namedDefaultScope("Rate limit message delete", 1, isDaemon = true)
+
+private val logger = KotlinLogging.logger { }
 
 /**
  * Default [RateLimitHandler] implementation based on [rate limit scopes][RateLimitScope].
@@ -75,6 +78,9 @@ class DefaultRateLimitHandler(
                     jda.getChannel<GuildMessageChannel>(channelId)
                         ?.deleteMessageById(messageId)
                         ?.awaitCatching()
+                        ?.onFailure {
+                            logger.debug(it) { "Failed to delete rate limit cooldown message" }
+                        }
                 }
             }
         }
@@ -112,6 +118,9 @@ class DefaultRateLimitHandler(
             deleteScope.launch {
                 delay(probe.nanosToWaitForRefill.nanoseconds)
                 hook.deleteOriginal().awaitCatching()
+                    .onFailure {
+                        logger.debug(it) { "Failed to delete rate limit cooldown message" }
+                    }
             }
         }
     }

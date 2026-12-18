@@ -107,7 +107,7 @@ internal class BContextImpl internal constructor(
         appendLine(message)
         if (extraContext.isNotEmpty()) {
             appendLine("## Context")
-            appendLine(extraContext.entries.joinToString("\n") { (name, value) -> "**$name:** $value" })
+            appendLine(extraContext.entries.joinToString("\n") { [name, value] -> "**$name:** $value" })
         }
         if (t != null) {
             append("## Filtered exception\n```\n")

@@ -118,7 +118,7 @@ internal class EventDispatcherImpl internal constructor(
                     logger.debug { "Event listener ${classPathFunction.function.shortSignatureNoSrc} timed out" }
                 }
             } else {
-                methodAccessor.callSuspend(args)
+                val _ = methodAccessor.callSuspend(args)
             }
         } catch (e: InvocationTargetException) {
             if (event is InitializationEvent) {

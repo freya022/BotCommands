@@ -51,7 +51,7 @@ internal object MentionsStringResolverFactory : ParameterResolverFactory<Mention
             optionMapping: OptionMapping
         ): List<IMentionable> = optionMapping.mentions.getMentions(*mentionTypes).mapNotNull(transform)
 
-        internal companion object {
+        companion {
             internal fun ofMentionable(mentionTypes: Array<out MentionType>): MentionsStringResolver {
                 return MentionsStringResolver(mentionTypes) { it }
             }

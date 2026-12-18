@@ -9,7 +9,7 @@ import java.lang.reflect.InvocationTargetException
  */
 class ImmediateRestartException private constructor() : RuntimeException("Dummy exception to stop the execution of the first main thread") {
 
-    internal companion object {
+    companion {
         @JvmSynthetic
         internal fun throwAndHandle(): Nothing {
             val currentThread = Thread.currentThread()
