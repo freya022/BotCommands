@@ -59,6 +59,7 @@ inline fun runIgnoringResponse(ignored: ErrorResponse, vararg ignoredResponses: 
 inline fun <R> runIgnoringResponseOrNull(ignored: ErrorResponse, vararg ignoredResponses: ErrorResponse, block: () -> R): R? {
     contract {
         callsInPlace(block, InvocationKind.AT_MOST_ONCE)
+        returnsResultOf(block)
     }
 
     return try {

@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalContracts::class)
+
 package dev.freya02.botcommands.jda.ktx
 
 import kotlinx.coroutines.CoroutineScope
@@ -5,6 +7,7 @@ import kotlinx.coroutines.ThreadContextElement
 import kotlinx.coroutines.withContext
 import net.dv8tion.jda.api.audit.ThreadLocalReason
 import net.dv8tion.jda.api.requests.restaction.AuditableRestAction
+import kotlin.contracts.*
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
 
@@ -42,5 +45,9 @@ class RestActionReasonContext(
  * @see RestActionReasonContext
  */
 suspend fun <R> withRestActionReasonContext(reason: String, block: suspend CoroutineScope.() -> R): R {
+    contract {
+        callsInPlace(block, InvocationKind.EXACTLY_ONCE)
+        returnsResultOf(block)
+    }
     return withContext(RestActionReasonContext(reason), block)
 }

@@ -73,7 +73,7 @@ internal class ComponentsListener(
         if (component !is ActionComponentData)
             throwInternal("Somehow retrieved a non-executable component on a component interaction: $component")
 
-        if (component.filters === ComponentFilters.INVALID_FILTERS) {
+        if (ComponentFilters.isInvalidFilters(component.filters)) {
             return event.reply(messagesFactory.get(event).componentNotAllowed(event)).setEphemeral(true).queue()
         }
 

@@ -60,7 +60,7 @@ object BotCommands {
     }
 
     private fun build(config: BConfig): BContext {
-        val (context, duration) = measureTimedValue {
+        val [context, duration] = measureTimedValue {
             val bootstrap = BCBotCommandsBootstrap(config)
             bootstrap.injectAndLoadServices()
             bootstrap.loadContext()

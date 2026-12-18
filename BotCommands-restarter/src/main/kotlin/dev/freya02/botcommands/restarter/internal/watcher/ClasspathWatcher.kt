@@ -112,7 +112,7 @@ internal class ClasspathWatcher private constructor() {
     }
 
     private fun compareSnapshots() {
-        val hasChanges = snapshots.any { (directory, files) ->
+        val hasChanges = snapshots.any { [directory, files] ->
             val snapshot = directory.takeSnapshot()
 
             // Exclude deleted files so they don't count as being deleted again
@@ -121,7 +121,7 @@ internal class ClasspathWatcher private constructor() {
                 logger.info { "${deletedPaths.size} files were deleted in ${directory.absolutePathString()}: $deletedPaths" }
                 snapshots[directory] = deletedPaths.associateWith { DeletedSourceFile } + snapshot
                 // So we can re-register them in case they are recreated
-                registeredDirectories.removeAll(deletedPaths.map { directory.resolve(it) })
+                registeredDirectories.removeAll(deletedPaths.mapTo(hashSetOf()) { directory.resolve(it) })
                 return@any true
             }
 
@@ -188,9 +188,8 @@ internal class ClasspathWatcher private constructor() {
         }
     }
 
-    internal companion object {
-        internal lateinit var instance: ClasspathWatcher
-            private set
+    companion {
+        private lateinit var instance: ClasspathWatcher
 
         @Synchronized
         internal fun initialize() {
@@ -203,6 +202,6 @@ internal class ClasspathWatcher private constructor() {
     }
 }
 
-private fun Path.takeSnapshot(): SourceFiles = walkFiles().associate { (it, attrs) ->
+private fun Path.takeSnapshot(): SourceFiles = walkFiles().associate { [it, attrs] ->
     it.relativeTo(this).pathString to SourceFile(attrs.lastModifiedTime().toInstant())
 }.let(::SourceFiles)

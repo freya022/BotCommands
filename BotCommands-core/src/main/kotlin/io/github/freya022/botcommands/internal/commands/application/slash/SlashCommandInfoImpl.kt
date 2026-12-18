@@ -77,7 +77,7 @@ internal sealed class SlashCommandInfoImpl(
 
     internal suspend fun execute(event: GlobalSlashEvent): Boolean {
         val objects = getSlashOptions(event, parameters) ?: return false
-        methodAccessor.callSuspend(objects)
+        val _ = methodAccessor.callSuspend(objects)
 
         return true
     }

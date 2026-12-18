@@ -24,14 +24,11 @@ internal sealed interface ComponentHandler
 
 internal class PersistentHandler private constructor(val handlerName: String, val userData: List<SerializedComponentData?>) : ComponentHandler {
 
-    operator fun component1() = handlerName
-    operator fun component2() = userData
-
     override fun toString(): String {
         return "PersistentHandler(handlerName='$handlerName')"
     }
 
-    internal companion object {
+    companion {
         internal fun create(context: BContext, componentType: ComponentType, handlerName: String, userData: List<Any?>): PersistentHandler {
             return PersistentHandler(handlerName, processArgs(context, componentType, handlerName, userData))
         }

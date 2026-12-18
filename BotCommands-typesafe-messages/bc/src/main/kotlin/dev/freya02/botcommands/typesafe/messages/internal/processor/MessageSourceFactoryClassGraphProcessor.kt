@@ -17,7 +17,8 @@ internal object MessageSourceFactoryClassGraphProcessor : ClassGraphProcessor {
     override fun processClass(serviceContainer: ServiceContainer, classInfo: ClassInfo, kClass: KClass<*>, isService: Boolean) {
         if (serviceContainer !is BCServiceContainer) return
 
-        val annotation = classInfo.getAnnotationInfo(MessageSourceFactory::class.java)?.loadClassAndInstantiate() as MessageSourceFactory? ?: return
+        val annotation = classInfo.getAnnotationInfo(MessageSourceFactory::class.java)?.loadClassAndInstantiate() as? MessageSourceFactory?
+            ?: return
 
         require(classInfo.implementsInterface(IMessageSourceFactory::class.java)) {
             "${classInfo.shortQualifiedName} must implement ${IMessageSourceFactory::class.simpleName}"

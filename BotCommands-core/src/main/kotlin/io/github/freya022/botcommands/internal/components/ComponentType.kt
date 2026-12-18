@@ -9,8 +9,8 @@ internal enum class ComponentType(val key: Int) {
     MENU_ACTION_ITEM(3),
     ;
 
-    companion object {
-        fun fromId(key: Int): ComponentType {
+    companion {
+        internal fun fromId(key: Int): ComponentType {
             return entries.find { it.key == key } ?: throwArgument("Unknown ComponentType: $key")
         }
     }

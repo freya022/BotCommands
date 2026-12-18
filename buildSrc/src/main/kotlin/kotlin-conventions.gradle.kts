@@ -15,7 +15,9 @@ kotlin {
             "-Xjsr305=strict",
             "-Xconsistent-data-class-copy-visibility",
             "-Xwarning-level=PLATFORM_CLASS_MAPPED_TO_KOTLIN:disabled",
-            "-Xreturn-value-checker=check",
+            // Not enabled extensions as they create pre-release binaries
+            "-Xcompanion-blocks",
+            "-Xname-based-destructuring=complete",
         )
     }
 }

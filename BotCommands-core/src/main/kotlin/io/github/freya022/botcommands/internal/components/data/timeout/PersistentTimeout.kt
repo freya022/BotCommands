@@ -23,7 +23,7 @@ internal class PersistentTimeout private constructor(
     val handlerName: String,
     val userData: List<SerializedComponentData?>
 ) : ComponentTimeout {
-    internal companion object {
+    companion {
         internal fun create(context: BContext, componentType: ComponentType, handlerName: String, userData: List<Any?>): PersistentTimeout {
             return PersistentTimeout(
                 handlerName,

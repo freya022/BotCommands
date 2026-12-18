@@ -33,7 +33,7 @@ internal typealias ProviderName = String
 internal typealias Instance = Any
 
 // Don't use TimedValue as it is nullable
-internal data class TimedInstantiation<R : Instance>(val instance: R, val duration: Duration)
+internal class TimedInstantiation<R : Instance>(val instance: R, val duration: Duration)
 
 internal sealed interface ServiceProvider : Comparable<ServiceProvider> {
     val name: String
@@ -72,7 +72,7 @@ internal sealed interface ServiceProvider : Comparable<ServiceProvider> {
         return providerKey.compareTo(other.providerKey)
     }
 
-    companion object {
+    companion {
         internal val nullServiceError = ErrorType.UNKNOWN.toError("Returning a sentinel service error is impossible")
     }
 }
@@ -167,7 +167,7 @@ internal fun ServiceProvider.commonCanInstantiate(serviceContainer: BCServiceCon
         }
     }
 
-    annotatedElement.findAllAnnotationsWith<Condition>().forEach { (userCondition, metadataAnnotation) ->
+    annotatedElement.findAllAnnotationsWith<Condition>().forEach { [userCondition, metadataAnnotation] ->
         val customConditionError = checkCustomCondition(serviceContainer, checkedClass, userCondition, metadataAnnotation)
         if (customConditionError != null) {
             return customConditionError

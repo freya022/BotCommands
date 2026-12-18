@@ -68,6 +68,7 @@ internal open class ConfigProvider {
     @Bean
     internal open fun bCoroutineScopesConfig(config: BConfig): BCoroutineScopesConfig = config.coroutineScopesConfig
 
+    @IgnorableReturnValue
     private fun <T : Any> T.configure(configurers: List<BConfigurer<T>>) = apply {
         configurers.forEach { configConfigurer -> configConfigurer.configure(this) }
     }

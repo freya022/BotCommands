@@ -54,7 +54,7 @@ internal class ComponentHandlerExecutor internal constructor(
 
             if (userData.size != descriptor.optionSize) {
                 // This is on debug as this is supposed to happen only in development
-                // Or if a user clicked on an old incompatible button,
+                // Or if a user clicked on an old incompatible component,
                 // in which case the developer can enable debug logs if complained about
                 logger.debug {
                     """
@@ -67,7 +67,9 @@ internal class ComponentHandlerExecutor internal constructor(
                 return false
             }
 
-            return handlePersistentComponent(descriptor, event, userData.iterator())
+            context(descriptor) {
+                return handlePersistentComponent(event, userData.iterator())
+            }
         } else if (component is EphemeralComponentData) {
             val ephemeralHandler = component.handler ?: return true
 
@@ -78,21 +80,19 @@ internal class ComponentHandlerExecutor internal constructor(
         return true
     }
 
+    context(descriptor: ComponentDescriptor)
     private suspend fun handlePersistentComponent(
-        descriptor: ComponentDescriptor,
         event: GenericComponentInteractionCreateEvent, // already a BC event
         userDataIterator: Iterator<SerializedComponentData?>
     ): Boolean {
         checkEventType(event, descriptor)
 
-        with(descriptor) {
-            val optionValues = parameters.mapOptions { option ->
-                if (tryInsertOption(event, option, this, userDataIterator) == InsertOptionResult.ABORT)
-                    return false
-            }
-
-            methodAccessor.callSuspend(parameters.mapFinalParameters(event, optionValues))
+        val optionValues = descriptor.parameters.mapOptions { option ->
+            if (tryInsertOption(event, option, this, userDataIterator) == InsertOptionResult.ABORT)
+                return false
         }
+
+        val _ = descriptor.methodAccessor.callSuspend(descriptor.parameters.mapFinalParameters(event, optionValues))
         return true
     }
 

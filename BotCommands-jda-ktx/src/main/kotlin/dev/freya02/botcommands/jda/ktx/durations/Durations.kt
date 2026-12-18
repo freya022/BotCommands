@@ -93,10 +93,12 @@ operator fun Timestamp.minus(duration: Duration): Timestamp = minus(duration.toJ
 /**
  * @see Task.setTimeout
  */
+@IgnorableReturnValue
 fun <T> Task<T>.setTimeout(duration: Duration): Task<T> = setTimeout(duration.toJavaDuration())
 /**
  * @see GatewayTask.setTimeout
  */
+@IgnorableReturnValue
 fun <T> GatewayTask<T>.setTimeout(duration: Duration): Task<T> = setTimeout(duration.toJavaDuration())
 
 /**
@@ -108,17 +110,20 @@ fun FileUpload.asVoiceMessage(mediaType: MediaType, waveform: ByteArray, duratio
 /**
  * @see Once.Builder.timeout
  */
+@IgnorableReturnValue
 fun <E : GenericEvent> Once.Builder<E>.timeout(timeout: Duration): Once.Builder<E> =
     timeout(timeout.toJavaDuration())
 
 /**
  * @see Once.Builder.timeout
  */
+@IgnorableReturnValue
 fun <E : GenericEvent> Once.Builder<E>.timeout(timeout: Duration, timeoutCallback: Runnable): Once.Builder<E> =
     timeout(timeout.toJavaDuration(), timeoutCallback)
 
 /**
  * @see MessagePollBuilder.setDuration
  */
+@IgnorableReturnValue
 fun MessagePollBuilder.setDuration(duration: Duration): MessagePollBuilder =
     setDuration(duration.toJavaDuration())

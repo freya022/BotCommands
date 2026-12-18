@@ -64,7 +64,7 @@ class RestarterConfigBuilder private constructor(
         override val restartDelay = this@RestarterConfigBuilder.restartDelay
     }
 
-    internal companion object {
+    companion {
 
         @JvmSynthetic
         internal fun create(args: Array<out String>): RestarterConfigBuilder {

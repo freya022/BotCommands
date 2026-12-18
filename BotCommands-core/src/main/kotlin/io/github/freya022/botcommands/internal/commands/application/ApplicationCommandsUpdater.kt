@@ -25,6 +25,9 @@ import io.github.freya022.botcommands.internal.core.exceptions.internalErrorMess
 import io.github.freya022.botcommands.internal.utils.asScopeString
 import io.github.freya022.botcommands.internal.utils.rethrowAt
 import io.github.oshai.kotlinlogging.KotlinLogging
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import net.dv8tion.jda.api.entities.Guild
 import net.dv8tion.jda.api.exceptions.ParsingException
 import net.dv8tion.jda.api.interactions.commands.Command
@@ -289,17 +292,20 @@ internal class ApplicationCommandsUpdater private constructor(
             logger.error(e) {
                 "An exception occurred while saving ${guild.asScopeString().substringBefore(" scope")} commands with $commandsCache"
             }
+            if (e is CancellationException) {
+                currentCoroutineContext().ensureActive()
+            }
         }
     }
 
     private fun Collection<CommandData>.toJsonBytes(): ByteArray = DataArray.fromCollection(this).toJson()
 
-    companion object {
-        fun ofGlobal(context: BContextImpl, manager: GlobalApplicationCommandManager): ApplicationCommandsUpdater {
+    companion {
+        internal fun ofGlobal(context: BContextImpl, manager: GlobalApplicationCommandManager): ApplicationCommandsUpdater {
             return ApplicationCommandsUpdater(context, null, manager)
         }
 
-        fun ofGuild(context: BContextImpl, guild: Guild, manager: GuildApplicationCommandManager): ApplicationCommandsUpdater {
+        internal fun ofGuild(context: BContextImpl, guild: Guild, manager: GuildApplicationCommandManager): ApplicationCommandsUpdater {
             return ApplicationCommandsUpdater(context, guild, manager)
         }
     }

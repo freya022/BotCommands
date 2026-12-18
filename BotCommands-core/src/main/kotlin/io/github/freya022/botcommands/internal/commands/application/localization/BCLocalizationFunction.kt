@@ -35,7 +35,7 @@ internal class BCLocalizationFunction(context: BContextImpl) : LocalizationFunct
     }
 
     private fun forEachBundle(block: (baseName: String, javaLocale: Locale, discordLocale: DiscordLocale, localization: Localization) -> Unit) {
-        baseNameToLocalesMap.forEach { (baseName, discordLocales) ->
+        baseNameToLocalesMap.forEach { [baseName, discordLocales] ->
             discordLocales.forEach localeLoop@{ discordLocale ->
                 val javaLocale = discordLocale.toLocale()
                 val instance = localizationService.getInstance(baseName, javaLocale)
