@@ -115,7 +115,7 @@ internal class CoroutineEventManagerImpl internal constructor(
     ) : ListenerWrapper {
 
         override suspend fun runListener(event: GenericEvent) {
-            val result = withTimeoutOrNull(timeout.inWholeMilliseconds) {
+            val result = withTimeoutOrNull(timeout) {
                 listener.onEvent(event)
             }
 

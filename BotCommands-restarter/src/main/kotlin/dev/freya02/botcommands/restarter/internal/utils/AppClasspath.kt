@@ -26,7 +26,7 @@ internal object AppClasspath {
                 }
 
                 // Load "restart.exclude.[patternName]=[pattern]"
-                for ((key, value) in properties) {
+                for ([key, value] in properties) {
                     if (key !is String) continue
                     if (value !is String) continue
 
@@ -40,7 +40,7 @@ internal object AppClasspath {
 
         logger.debug { "Restart classpath exclude patterns: $excludePatterns" }
 
-        val (includedPaths, excludedPaths) = ManagementFactory.getRuntimeMXBean().classPath
+        val [includedPaths, excludedPaths] = ManagementFactory.getRuntimeMXBean().classPath
             .split(File.pathSeparator)
             .map(::Path)
             .filter { it.isDirectory() }

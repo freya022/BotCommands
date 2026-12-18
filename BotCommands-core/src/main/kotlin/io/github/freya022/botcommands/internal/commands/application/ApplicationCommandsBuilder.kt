@@ -23,6 +23,9 @@ import io.github.freya022.botcommands.internal.utils.reference
 import io.github.freya022.botcommands.internal.utils.shortSignature
 import io.github.freya022.botcommands.internal.utils.throwInternal
 import io.github.oshai.kotlinlogging.KotlinLogging
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import net.dv8tion.jda.api.entities.Guild
@@ -57,6 +60,9 @@ internal class ApplicationCommandsBuilder(
             updateCatching(null) { updateGlobalCommands() }
         } catch (e: Throwable) {
             logger.error(e) { "An error occurred while updating global commands" }
+            if (e is CancellationException) {
+                currentCoroutineContext().ensureActive()
+            }
         }
     }
 

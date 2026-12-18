@@ -14,9 +14,9 @@ internal sealed class AbstractAutocompleteCache {
 
     abstract fun invalidate()
 
-    companion object {
+    companion {
         //In case more caches are to come
-        fun fromMode(autocompleteInfo: AutocompleteInfo): AbstractAutocompleteCache {
+        internal fun fromMode(autocompleteInfo: AutocompleteInfo): AbstractAutocompleteCache {
             val autocompleteCache = autocompleteInfo.autocompleteCache ?: return NoCacheAutocomplete
             return ConstantByKeyAutocompleteCache(autocompleteCache)
         }

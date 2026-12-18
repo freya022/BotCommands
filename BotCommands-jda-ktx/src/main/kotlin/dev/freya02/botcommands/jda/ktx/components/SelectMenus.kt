@@ -33,6 +33,7 @@ fun SelectOption(
  * @param emoji       The emoji of this option
  * @param default     Whether this option is selected by default
  */
+@IgnorableReturnValue
 fun StringSelectMenu.Builder.option(
     label: String,
     value: String,

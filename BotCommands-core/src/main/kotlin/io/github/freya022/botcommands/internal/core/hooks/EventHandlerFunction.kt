@@ -39,8 +39,8 @@ internal class EventHandlerFunction(
         return classPathFunction.hashCode()
     }
 
-    companion object {
-        val priorityComparator: Comparator<EventHandlerFunction> = Comparator
+    companion {
+        internal val priorityComparator: Comparator<EventHandlerFunction> = Comparator
             .comparingInt<EventHandlerFunction> { it.priority }
             .reversed()
     }

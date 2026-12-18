@@ -25,7 +25,7 @@ internal class TopLevelApplicationCommandMetadataImpl private constructor(
         .put("id", id)
         .put("guild_id", guildId)
 
-    internal companion object {
+    companion {
         internal fun fromCommand(guild: Guild?, command: Command) =
             TopLevelApplicationCommandMetadataImpl(command.type, command.name, command.version, command.idLong, guild?.idLong)
 

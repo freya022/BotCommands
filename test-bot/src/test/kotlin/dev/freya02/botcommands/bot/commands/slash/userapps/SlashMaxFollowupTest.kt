@@ -29,5 +29,6 @@ class SlashMaxFollowupTest {
             .onSuccess {
                 throw AssertionError("Should not be allowed")
             }
+            .orThrow()
     }
 }

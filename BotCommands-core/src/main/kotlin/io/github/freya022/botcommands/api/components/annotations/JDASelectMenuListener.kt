@@ -11,8 +11,6 @@ import io.github.freya022.botcommands.api.core.options.annotations.Aggregate
 import io.github.freya022.botcommands.api.localization.annotations.LocalizationBundle
 import io.github.freya022.botcommands.api.localization.context.AppLocalizationContext
 import io.github.freya022.botcommands.api.parameters.resolvers.ICustomResolver
-import io.github.freya022.botcommands.internal.utils.ReflectionUtils.declaringClass
-import kotlin.reflect.KFunction
 
 /**
  * Declares this function as a select menu listener with the given name.
@@ -66,7 +64,3 @@ annotation class JDASelectMenuListener(
      */
     @get:JvmName("value") val name: String = ""
 )
-
-internal fun JDASelectMenuListener.getEffectiveName(func: KFunction<*>): String {
-    return name.ifBlank { "${func.declaringClass.qualifiedName}.${func.name}" }
-}

@@ -248,7 +248,7 @@ internal class BCServiceContainerImpl internal constructor(
                 extraMessage = clazz?.findAnnotation<MissingServiceMessage>()?.message
             )
 
-        val (errors, primaryProviders) = partitionPrimaryProviders(name, providers)
+        val [errors, primaryProviders] = partitionPrimaryProviders(name, providers)
 
         if (primaryProviders.size > 1) {
             return onMultiplePrimaryProviders(clazz, name, primaryProviders)

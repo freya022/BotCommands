@@ -27,4 +27,4 @@ interface LocalizationTemplate {
  * Processes the localization template and replaces the named parameters by their values
  */
 fun LocalizationTemplate.localize(vararg args: Pair<String, Any>): String =
-    localize(*args.mapToArray { (k, v) -> Localization.Entry.entry(k, v) })
+    localize(*args.mapToArray { [k, v] -> Localization.Entry.entry(k, v) })

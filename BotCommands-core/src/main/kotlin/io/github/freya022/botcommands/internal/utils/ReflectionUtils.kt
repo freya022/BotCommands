@@ -97,7 +97,7 @@ object ReflectionUtils {
             val refParameters = callableReference.nonInstanceParameters
             if (superParameters.size != refParameters.size) return@find false
 
-            return@find superParameters.zip(refParameters).all { (superParameter, refParameter) ->
+            return@find superParameters.zip(refParameters).all { [superParameter, refParameter] ->
                 superParameter.type.jvmErasure.isSubclassOf(refParameter.type.jvmErasure)
             }
         }
@@ -110,7 +110,7 @@ object ReflectionUtils {
         }
 
     internal val KProperty<*>.declaringClass: KClass<*>
-        get() = (ReflectionMetadataAccessor.getDeclaringClass(this) as? KClass<*>)
+        get() = container as? KClass<*>
             ?: javaGetter?.declaringClass?.kotlin
             ?: javaField?.declaringClass?.kotlin
             ?: throwInternal("Cannot find declaring class of '$this'")
@@ -155,11 +155,8 @@ object ReflectionUtils {
     }
 }
 
-internal val KClass<*>.kind: ClassKind
-    get() = ReflectionMetadataAccessor.getClassKind(this)
-
 internal val KClass<*>.isObject: Boolean
-    get() = kind == ClassKind.OBJECT
+    get() = ReflectionMetadataAccessor.isObject(this)
 
 internal fun KParameter.findDeclarationName(): String =
     name ?: throwArgument("Parameter '$this' does not have any name information, please add the compiler options to include those (see wiki or readme)")

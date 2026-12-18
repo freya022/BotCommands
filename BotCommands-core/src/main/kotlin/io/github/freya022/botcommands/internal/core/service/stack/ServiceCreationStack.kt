@@ -15,7 +15,7 @@ internal interface ServiceCreationStack {
 
     fun <R : Instance> withServiceCreateKey(provider: ServiceProvider, block: () -> TimedInstantiation<R>): R
 
-    companion object {
+    companion {
         val logger = KotlinLogging.loggerOf<ServiceContainer>()
     }
 }

@@ -6,7 +6,6 @@ import io.github.freya022.botcommands.api.components.ComponentInteractionFilter
 import io.github.freya022.botcommands.api.components.annotations.ComponentData
 import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
 import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
-import io.github.freya022.botcommands.api.components.annotations.getEffectiveName
 import io.github.freya022.botcommands.api.components.ratelimit.ComponentRateLimitReference
 import io.github.freya022.botcommands.api.components.serialization.annotations.SerializableComponentData
 import io.github.freya022.botcommands.api.core.BContext
@@ -15,6 +14,7 @@ import io.github.freya022.botcommands.api.core.utils.findAnnotationRecursive
 import io.github.freya022.botcommands.api.core.utils.isSubclassOf
 import io.github.freya022.botcommands.api.core.utils.simpleNestedName
 import io.github.freya022.botcommands.api.parameters.resolvers.ComponentParameterResolver
+import io.github.freya022.botcommands.internal.utils.FunctionQualifierUtils
 import io.github.freya022.botcommands.internal.utils.annotationRef
 import io.github.freya022.botcommands.internal.utils.javaMethodInternal
 import io.github.freya022.botcommands.internal.utils.throwArgument
@@ -43,7 +43,7 @@ interface IActionableComponent<T : IActionableComponent<T>> {
     /**
      * Sets the rate limiter of this component to one declared by a [RateLimitProvider].
      *
-     * An exception will be thrown when constructing the button if the [group][ComponentRateLimitReference.group] is invalid.
+     * An exception will be thrown when constructing the component if the [group][ComponentRateLimitReference.group] is invalid.
      *
      * @see RateLimitReference @RateLimitReference
      */
@@ -105,7 +105,7 @@ interface IPersistentActionableComponent<T : IPersistentActionableComponent<T>> 
      *
      * For serializable objects, you must instead use [@SerializableComponentData][SerializableComponentData].
      *
-     * @param handlerName The name of the handler to run when the button is clicked,
+     * @param handlerName The name of the handler to run when the component is clicked,
      * defined by either [JDAButtonListener] or [JDASelectMenuListener]
      * @param data The data to pass to the component handler
      */
@@ -126,7 +126,7 @@ interface IPersistentActionableComponent<T : IPersistentActionableComponent<T>> 
      *
      * For serializable objects, you must instead use [@SerializableComponentData][SerializableComponentData].
      *
-     * @param handlerName The name of the handler to run when the button is clicked,
+     * @param handlerName The name of the handler to run when the component is clicked,
      * defined by either [JDAButtonListener] or [JDASelectMenuListener]
      * @param data The data to pass to the component handler
      */
@@ -148,7 +148,7 @@ interface IEphemeralActionableComponent<T : IEphemeralActionableComponent<T, E>,
      * as [they can stop being updated by JDA](https://jda.wiki/using-jda/troubleshooting/#cannot-get-reference-as-it-has-already-been-garbage-collected).
      * You should instead make a variable from the entity's ID, outside the lambda, then capture it.
      *
-     * @param handler The handler to run when the button is clicked
+     * @param handler The handler to run when the component is clicked
      */
     @CheckReturnValue
     fun bindTo(handler: Consumer<E>): T = bindTo(handler = { handler.accept(it) })
@@ -161,7 +161,7 @@ interface IEphemeralActionableComponent<T : IEphemeralActionableComponent<T, E>,
      * as [they can stop being updated by JDA](https://jda.wiki/using-jda/troubleshooting/#cannot-get-reference-as-it-has-already-been-garbage-collected).
      * You should instead make a variable from the entity's ID, outside the lambda, then capture it.
      *
-     * @param handler The handler to run when the button is clicked
+     * @param handler The handler to run when the component is clicked
      */
     @JvmSynthetic
     fun bindTo(handler: suspend (E) -> Unit): T
@@ -1022,15 +1022,9 @@ private fun <C : IPersistentActionableComponent<C>> C.bindWithClassCallable(func
 }
 
 private fun findHandlerName(func: KFunction<*>): String {
-    val buttonAnnotation = func.findAnnotationRecursive<JDAButtonListener>()
-    val selectMenuAnnotation = func.findAnnotationRecursive<JDASelectMenuListener>()
+    val rawHandlerName = func.findAnnotationRecursive<JDAButtonListener>()?.name
+        ?: func.findAnnotationRecursive<JDASelectMenuListener>()?.name
+        ?: throwArgument(func, "Could not find ${annotationRef<JDAButtonListener>()} or ${annotationRef<JDASelectMenuListener>()}")
 
-    if (buttonAnnotation != null && selectMenuAnnotation != null)
-        throwArgument(func, "Cannot have the same function with the two annotation")
-    else if (buttonAnnotation != null)
-        return buttonAnnotation.getEffectiveName(func)
-    else if (selectMenuAnnotation != null)
-        return selectMenuAnnotation.getEffectiveName(func)
-
-    throwArgument(func, "Could not find ${annotationRef<JDAButtonListener>()} or ${annotationRef<JDASelectMenuListener>()}")
+    return FunctionQualifierUtils.getEffectiveName(rawHandlerName, func)
 }
