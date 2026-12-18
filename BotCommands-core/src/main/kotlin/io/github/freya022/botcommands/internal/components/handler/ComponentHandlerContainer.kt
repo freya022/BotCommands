@@ -1,6 +1,9 @@
 package io.github.freya022.botcommands.internal.components.handler
 
-import io.github.freya022.botcommands.api.components.annotations.*
+import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
+import io.github.freya022.botcommands.api.components.annotations.JDAMenuActionItemListener
+import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
+import io.github.freya022.botcommands.api.components.annotations.RequiresComponents
 import io.github.freya022.botcommands.api.components.event.ButtonEvent
 import io.github.freya022.botcommands.api.components.event.EntitySelectEvent
 import io.github.freya022.botcommands.api.components.event.MenuActionItemEvent
@@ -58,7 +61,7 @@ internal class ComponentHandlerContainer(context: BContextImpl, functionAnnotati
             .requiredFilter(FunctionFilter.nonStatic())
             .requiredFilter(FunctionFilter.firstArg(MenuActionItemEvent::class))
             .forEach {
-                val handlerName = it.function.findAnnotationRecursive<JDAMenuActionItemListener>()!!.getEffectiveName(it.function)
+                val handlerName = FunctionQualifierUtils.getEffectiveName(it.function.findAnnotationRecursive<JDAMenuActionItemListener>()!!.name, it.function)
 
                 val oldDescriptor = try {
                     menuActionItems.put(handlerName, ComponentDescriptor(context, it.function, MenuActionItemEvent::class))
