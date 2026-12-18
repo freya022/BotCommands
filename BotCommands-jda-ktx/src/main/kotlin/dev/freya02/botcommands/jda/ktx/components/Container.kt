@@ -4,6 +4,7 @@ import dev.freya02.botcommands.jda.ktx.hex
 import dev.freya02.botcommands.jda.ktx.hsb
 import dev.freya02.botcommands.jda.ktx.rgb
 import net.dv8tion.jda.api.components.actionrow.ActionRowChildComponent
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItem
 import net.dv8tion.jda.api.components.container.Container
 import net.dv8tion.jda.api.components.container.ContainerChildComponent
 import net.dv8tion.jda.api.components.mediagallery.MediaGalleryItem
@@ -251,6 +252,42 @@ class InlineContainer : InlineComponent {
         block: InlineFileDisplay.() -> Unit = {},
     ) {
         this.components += FileDisplay(fileName, uniqueId, spoiler, block)
+    }
+
+    /**
+     * See [Collapsible][net.dv8tion.jda.api.components.collapsible.Collapsible].
+     *
+     * This requires [Components V2][net.dv8tion.jda.api.utils.messages.MessageRequest.useComponentsV2] to be enabled.
+     *
+     * @param uniqueId Unique identifier of this component
+     * @param items    The items of this collapsible, see [Collapsible.withItems][net.dv8tion.jda.api.components.collapsible.Collapsible.withItems]
+     * @param block    Lambda allowing further configuration
+     *
+     * @see CollapsibleItem
+     */
+    inline fun collapsible(uniqueId: Int = -1, vararg items: CollapsibleItem, block: InlineCollapsible.() -> Unit) {
+        this.components += Collapsible(uniqueId) {
+            this.items += items
+            block()
+        }
+    }
+
+    /**
+     * See [Collapsible][net.dv8tion.jda.api.components.collapsible.Collapsible].
+     *
+     * This requires [Components V2][net.dv8tion.jda.api.utils.messages.MessageRequest.useComponentsV2] to be enabled.
+     *
+     * @param uniqueId Unique identifier of this component
+     * @param items    The items of this collapsible, see [Collapsible.withItems][net.dv8tion.jda.api.components.collapsible.Collapsible.withItems]
+     * @param block    Lambda allowing further configuration
+     *
+     * @see CollapsibleItem
+     */
+    inline fun collapsible(uniqueId: Int = -1, items: Collection<CollapsibleItem>, block: InlineCollapsible.() -> Unit) {
+        this.components += Collapsible(uniqueId) {
+            this.items += items
+            block()
+        }
     }
 
     fun build(): Container {
