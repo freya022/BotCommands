@@ -12,6 +12,7 @@ import io.github.freya022.botcommands.api.parameters.resolvers.ComponentParamete
  *
  * @see JDAButtonListener @JDAButtonListener
  * @see JDASelectMenuListener @JDASelectMenuListener
+ * @see JDAMenuActionItemListener @JDAMenuActionItemListener
  */
 @Target(AnnotationTarget.VALUE_PARAMETER, AnnotationTarget.ANNOTATION_CLASS)
 @Retention(AnnotationRetention.RUNTIME)
