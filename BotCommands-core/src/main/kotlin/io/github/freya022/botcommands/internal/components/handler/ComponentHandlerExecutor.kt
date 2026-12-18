@@ -1,6 +1,7 @@
 package io.github.freya022.botcommands.internal.components.handler
 
 import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
+import io.github.freya022.botcommands.api.components.annotations.JDAMenuActionItemListener
 import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
 import io.github.freya022.botcommands.api.components.annotations.RequiresComponents
 import io.github.freya022.botcommands.api.components.event.EntitySelectEvent
@@ -44,6 +45,9 @@ internal class ComponentHandlerExecutor internal constructor(
 
                 ComponentType.SELECT_MENU -> componentHandlerContainer.getSelectMenuDescriptor(handlerName)
                     ?: throwArgument("Missing ${annotationRef<JDASelectMenuListener>()} named '$handlerName'")
+
+                ComponentType.MENU_ACTION_ITEM -> componentHandlerContainer.getMenuActionItemDescriptor(handlerName)
+                    ?: throwArgument("Missing ${annotationRef<JDAMenuActionItemListener>()} named '$handlerName'")
 
                 else -> throwInternal("Invalid component type being handled: ${component.componentType}")
             }

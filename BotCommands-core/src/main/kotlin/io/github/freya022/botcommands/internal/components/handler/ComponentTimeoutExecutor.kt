@@ -47,7 +47,7 @@ internal class ComponentTimeoutExecutor internal constructor(
 
             val firstParameter: Any = when (component.componentType) {
                 ComponentType.GROUP -> GroupTimeoutData((component as ComponentGroupData).componentIds)
-                ComponentType.BUTTON, ComponentType.SELECT_MENU -> ComponentTimeoutData(component.internalId)
+                ComponentType.BUTTON, ComponentType.SELECT_MENU, ComponentType.MENU_ACTION_ITEM -> ComponentTimeoutData(component.internalId)
             }
 
             val userData = componentTimeout.userData

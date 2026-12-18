@@ -2,6 +2,7 @@ package io.github.freya022.botcommands.api.core.annotations
 
 import io.github.freya022.botcommands.api.commands.application.slash.autocomplete.annotations.AutocompleteHandler
 import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
+import io.github.freya022.botcommands.api.components.annotations.JDAMenuActionItemListener
 import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
 import io.github.freya022.botcommands.api.core.service.annotations.BService
 import io.github.freya022.botcommands.api.modals.annotations.ModalHandler
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Component
  *
  * @see JDAButtonListener @JDAButtonListener
  * @see JDASelectMenuListener @JDASelectMenuListener
+ * @see JDAMenuActionItemListener @JDAMenuActionItemListener
  * @see AutocompleteHandler @AutocompleteHandler
  * @see ModalHandler @ModalHandler
  */

@@ -1,9 +1,6 @@
 package io.github.freya022.botcommands.api.core.options.annotations
 
-import io.github.freya022.botcommands.api.components.annotations.ComponentTimeoutHandler
-import io.github.freya022.botcommands.api.components.annotations.GroupTimeoutHandler
-import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
-import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
+import io.github.freya022.botcommands.api.components.annotations.*
 import io.github.freya022.botcommands.api.modals.annotations.ModalHandler
 
 /**
@@ -20,6 +17,7 @@ import io.github.freya022.botcommands.api.modals.annotations.ModalHandler
  * - [@ModalHandler][ModalHandler]
  * - [@JDASelectMenuListener][JDASelectMenuListener]
  * - [@JDAButtonListener][JDAButtonListener]
+ * - [@JDAMenuActionItemListener][JDAMenuActionItemListener]
  * - [@ComponentTimeoutHandler][ComponentTimeoutHandler]
  * - [@GroupTimeoutHandler][GroupTimeoutHandler]
  */
