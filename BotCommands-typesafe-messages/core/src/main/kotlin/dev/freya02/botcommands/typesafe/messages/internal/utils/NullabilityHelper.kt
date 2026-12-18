@@ -20,7 +20,7 @@ internal object NullabilityHelper {
     private typealias FormalParamIndex = Int
 
     internal fun loadNullableParameterIndexesFromKtReflect(function: KFunction<*>): Set<FormalParamIndex> = buildSet {
-        for ((index, parameter) in function.valueParameters.withIndex()) {
+        for ([index, parameter] in function.valueParameters.withIndex()) {
             if (parameter.annotations.any { it.annotationClass.simpleName == "Nullable" })
                 add(index)
             else if (parameter.type.isMarkedNullable)

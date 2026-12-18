@@ -46,15 +46,11 @@ internal class ComponentRepository(
     private val componentHandlerRepository: ComponentHandlerRepository,
     private val componentFilters: ComponentFilters
 ) {
-    internal class DeletedComponent(val componentId: Int, val ephemeralComponentHandlerId: Int?, val ephemeralTimeoutHandlerId: Int?) {
-        operator fun component1() = componentId
-        operator fun component2() = ephemeralComponentHandlerId
-        operator fun component3() = ephemeralTimeoutHandlerId
-    }
+    internal class DeletedComponent(val componentId: Int, val ephemeralComponentHandlerId: Int?, val ephemeralTimeoutHandlerId: Int?)
 
     internal class PersistentComponentTimeout(
         val componentId: Int,
-        val instant: Instant
+        val expirationTimestamp: Instant
     )
 
     init {
@@ -80,7 +76,7 @@ internal class ComponentRepository(
             return logger.warn { "Unexpected PostgreSQL driver version: $driverVersion ; skipping check" }
         }
 
-        val (major, minor, patch) = versionComponents
+        val [major, minor, patch] = versionComponents
         if (major > 42) return
         if (major == 42 && minor > 7) return
         if (major == 42 && minor == 7 && patch >= 5) return

@@ -44,9 +44,6 @@ class ServiceError private constructor(
             ServiceResult.fail<T>(toError(errorMessage, extraMessage, failedFunction, nestedError, siblingErrors, extra))
     }
 
-    operator fun component1() = errorType
-    operator fun component2() = errorMessage
-
     fun withErrorType(errorType: ErrorType): ServiceError =
         ServiceError(errorType, errorMessage, nestedError, siblingErrors, extra)
 
@@ -97,7 +94,7 @@ class ServiceError private constructor(
     }.trimEnd()
 
     private inline fun forEachExtra(block: (name: String, value: String) -> Unit) {
-        extra.forEach { (k, v) ->
+        extra.forEach { [k, v] ->
             val valueStr: String = when (v) {
                 is KFunction<*> -> v.shortSignature
                 is KClass<*> -> v.simpleNestedName

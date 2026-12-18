@@ -5,7 +5,6 @@ import io.github.freya022.botcommands.api.core.utils.simpleNestedName
 import io.github.freya022.botcommands.internal.core.service.provider.Instance
 import io.github.freya022.botcommands.internal.core.service.provider.ServiceProvider
 import io.github.freya022.botcommands.internal.core.service.provider.TimedInstantiation
-import io.github.freya022.botcommands.internal.core.service.stack.ServiceCreationStack.Companion.logger
 import java.util.*
 import kotlin.properties.Delegates
 import kotlin.time.Duration
@@ -59,7 +58,7 @@ internal class TracedServiceCreationStack : ServiceCreationStack {
             children.forEach { it.print(indent + 1) }
         }
 
-        companion object {
+        companion {
             private val NO_VALUE = Any()
         }
     }
@@ -131,7 +130,7 @@ internal class TracedServiceCreationStack : ServiceCreationStack {
             set.removeLast()
 
             if (set.isEmpty()) {
-                logger.trace {
+                ServiceCreationStack.logger.trace {
                     buildString { serviceOperation.print() }.trim()
                 }
             }

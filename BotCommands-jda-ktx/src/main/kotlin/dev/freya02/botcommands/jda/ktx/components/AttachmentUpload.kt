@@ -193,4 +193,5 @@ inline fun AttachmentUpload(
 /**
  * Sets the minimum and maximum amount of files a user can send, see [AttachmentUpload.Builder.setRequiredRange].
  */
+@IgnorableReturnValue
 fun AttachmentUpload.Builder.setRequiredRange(range: IntRange) = setRequiredRange(range.first, range.last)

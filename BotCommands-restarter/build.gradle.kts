@@ -1,4 +1,6 @@
 import dev.freya02.botcommands.plugins.configureJarArtifact
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 
 plugins {
     id("kotlin-conventions")
@@ -15,6 +17,9 @@ dependencies {
 
 kotlin {
     compilerOptions {
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
+        returnValueCheckerMode = ReturnValueCheckerMode.Full
+
         freeCompilerArgs.addAll(
             "-opt-in=dev.freya02.botcommands.restarter.api.annotations.ExperimentalRestartApi",
         )

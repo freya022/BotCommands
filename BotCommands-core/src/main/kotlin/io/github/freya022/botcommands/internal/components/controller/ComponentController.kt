@@ -60,8 +60,8 @@ internal class ComponentController(
     private suspend fun scheduleExistingTimeouts() {
         componentRepository
             .getPersistentComponentTimeouts()
-            .forEach {
-                timeoutManager.scheduleTimeout(it.componentId, it.instant)
+            .forEach { (componentId, expirationTimestamp) ->
+                timeoutManager.scheduleTimeout(componentId, expirationTimestamp)
             }
     }
 
@@ -163,7 +163,7 @@ internal class ComponentController(
         return ref.takeIf { ref in rateLimitReferences }
     }
 
-    internal companion object {
+    companion {
         internal fun isCompatibleComponent(id: String): Boolean = id.startsWith(PREFIX)
 
         internal fun parseComponentId(id: String): Int = Integer.parseInt(id, PREFIX_LENGTH, id.length, 10)

@@ -9,7 +9,6 @@ import io.github.freya022.botcommands.api.core.BContext
 import io.github.freya022.botcommands.api.core.utils.loggerOf
 import io.github.freya022.botcommands.api.localization.text.LocalizableTextCommand
 import io.github.freya022.botcommands.api.utils.RichTextFinder
-import io.github.freya022.botcommands.api.utils.RichTextFinder.RichText
 import io.github.freya022.botcommands.api.utils.RichTextType
 import io.github.freya022.botcommands.internal.commands.text.TextUtils.findEntity
 import io.github.freya022.botcommands.internal.utils.throwArgument
@@ -58,7 +57,7 @@ internal class CommandEventImpl private constructor(
     override fun <T : Any> nextArgument(clazz: Class<T>): T {
         if (arguments.isEmpty()) throw NoSuchElementException()
 
-        val o = arguments.removeFirst()
+        val o = arguments.removeAt(0)
         return when {
             clazz.isAssignableFrom(o.javaClass) -> o as T
             else -> throw NoSuchElementException()
@@ -72,7 +71,7 @@ internal class CommandEventImpl private constructor(
             throw NoIdException()
         }
 
-        val o = arguments.removeFirst()
+        val o = arguments.removeAt(0)
         for (c in classes) {
             if (c.isAssignableFrom(o.javaClass)) {
                 return o as T
@@ -114,10 +113,8 @@ internal class CommandEventImpl private constructor(
         throw BadIdException()
     }
 
-    companion object {
+    companion {
         private val idRegex = Regex("(\\d+)")
-
-        private operator fun RichText.component1(): String = substring
 
         private suspend fun tryGetId(mention: String, idToMentionableFunc: suspend (Long) -> IMentionable?): IMentionable? {
             return idRegex.find(mention)
@@ -125,7 +122,6 @@ internal class CommandEventImpl private constructor(
                 ?.toLong()
                 ?.let { idToMentionableFunc(it) }
         }
-        private operator fun RichText.component2(): RichTextType = type
 
         internal suspend fun create(
             context: BContext,

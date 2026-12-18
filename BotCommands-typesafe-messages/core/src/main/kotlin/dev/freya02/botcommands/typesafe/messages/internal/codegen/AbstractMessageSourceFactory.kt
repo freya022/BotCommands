@@ -21,7 +21,7 @@ internal abstract class AbstractMessageSourceFactory<out T : IMessageSource> @Dy
     override val locales: Set<Locale> = params.locales
 
     override fun create(interaction: Interaction): T {
-        val (localizationService, bundle, _, _, guildLocaleProvider, userLocaleProvider, sourceHandle) = params
+        val (localizationService, bundle, guildLocaleProvider, userLocaleProvider, sourceHandle) = params
 
         val messageSourceContext = MessageSourceContext(
             localizationService = localizationService,
@@ -34,7 +34,7 @@ internal abstract class AbstractMessageSourceFactory<out T : IMessageSource> @Dy
     }
 
     override fun create(event: MessageReceivedEvent): T {
-        val (localizationService, bundle, _, textCommandLocaleProvider, _, _, sourceHandle) = params
+        val (localizationService, bundle, textCommandLocaleProvider, sourceHandle) = params
 
         val messageSourceContext = MessageSourceContext(
             localizationService = localizationService,
@@ -47,7 +47,7 @@ internal abstract class AbstractMessageSourceFactory<out T : IMessageSource> @Dy
     }
 
     override fun create(guildLocale: Locale, userLocale: Locale?): T {
-        val (localizationService, bundle, _, _, _, _, sourceHandle) = params
+        val (localizationService, bundle, sourceHandle) = params
 
         val messageSourceContext = MessageSourceContext(
             localizationService = localizationService,
@@ -59,7 +59,7 @@ internal abstract class AbstractMessageSourceFactory<out T : IMessageSource> @Dy
         return MessageSourceGenerator.instantiate(sourceHandle, messageSourceContext)
     }
 
-    internal data class Params(
+    internal class Params(
         internal val localizationService: LocalizationService,
         internal val bundle: String,
         internal val locales: Set<Locale>,

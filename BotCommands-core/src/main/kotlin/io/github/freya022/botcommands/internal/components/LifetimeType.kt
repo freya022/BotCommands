@@ -6,8 +6,8 @@ internal enum class LifetimeType(val key: Int) {
     PERSISTENT(0),
     EPHEMERAL(1);
 
-    companion object {
-        fun fromId(key: Int): LifetimeType {
+    companion {
+        internal fun fromId(key: Int): LifetimeType {
             return entries.find { it.key == key } ?: throwArgument("Unknown LifetimeType: $key")
         }
     }

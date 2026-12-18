@@ -24,7 +24,7 @@ class SlashSelectRolePersistent {
     suspend fun onSlashSelectRole(event: GuildSlashEvent, selectMenus: SelectMenus) {
         val randomNumber = Random.nextLong()
         val roleMenu = selectMenus.entitySelectMenu(SelectTarget.ROLE).persistent {
-            // Make sure only the caller can use the button
+            // Make sure only the caller can use the select menu
             constraints += event.user
 
             // In Kotlin, you can use callable references,

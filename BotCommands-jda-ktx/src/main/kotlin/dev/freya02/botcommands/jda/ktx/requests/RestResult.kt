@@ -139,6 +139,7 @@ value class RestResult<out T> @PublishedApi internal constructor(
      *
      * Returns the original `RestResult` unchanged.
      */
+    @IgnorableReturnValue
     inline fun onFailure(block: (Throwable) -> Unit): RestResult<T> {
         contract {
             callsInPlace(block, InvocationKind.AT_MOST_ONCE)

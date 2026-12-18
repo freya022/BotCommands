@@ -66,7 +66,7 @@ internal class MessageCommandInfoImpl internal constructor(
         }
 
         val finalParameters = parameters.mapFinalParameters(event, optionValues)
-        methodAccessor.callSuspend(finalParameters)
+        val _ = methodAccessor.callSuspend(finalParameters)
 
         return true
     }
