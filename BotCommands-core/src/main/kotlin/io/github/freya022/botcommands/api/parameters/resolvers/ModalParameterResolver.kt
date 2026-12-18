@@ -8,6 +8,7 @@ import io.github.freya022.botcommands.api.parameters.ParameterResolver
 import net.dv8tion.jda.api.components.attachmentupload.AttachmentUpload
 import net.dv8tion.jda.api.components.checkbox.Checkbox
 import net.dv8tion.jda.api.components.checkboxgroup.CheckboxGroup
+import net.dv8tion.jda.api.components.colorpicker.ColorPicker
 import net.dv8tion.jda.api.components.radiogroup.RadioGroup
 import net.dv8tion.jda.api.components.selections.EntitySelectMenu
 import net.dv8tion.jda.api.components.selections.StringSelectMenu
@@ -15,6 +16,7 @@ import net.dv8tion.jda.api.components.textinput.TextInput
 import net.dv8tion.jda.api.entities.*
 import net.dv8tion.jda.api.entities.channel.middleman.GuildChannel
 import net.dv8tion.jda.api.interactions.modals.ModalMapping
+import java.awt.Color
 import kotlin.reflect.KParameter
 import kotlin.reflect.KType
 
@@ -54,6 +56,9 @@ import kotlin.reflect.KType
  *
  * #### [Checkbox]
  * - (primitive) `Boolean`
+ *
+ * #### [ColorPicker]
+ * - [Color] (supports `null` when not none selected)
  *
  * @param T Type of the implementation
  * @param R Type of the returned resolved objects
