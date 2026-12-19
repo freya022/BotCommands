@@ -21,7 +21,10 @@ class InlineActionRow : InlineComponent {
     val components = mutableListOf<ActionRowChildComponent>()
 
     fun linkButton(url: String, label: String? = null, emoji: Emoji? = null, disabled: Boolean = false) {
-        components += Button.of(ButtonStyle.LINK, url, label, emoji).withDisabled(disabled)
+        var button = Button.of(ButtonStyle.LINK, url, label, emoji)
+        if (disabled)
+            button = button.asDisabled()
+        components += button
     }
 
     fun build(): ActionRow {
