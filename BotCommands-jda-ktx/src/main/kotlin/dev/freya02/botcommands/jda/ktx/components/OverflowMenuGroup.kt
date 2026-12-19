@@ -3,6 +3,7 @@ package dev.freya02.botcommands.jda.ktx.components
 import net.dv8tion.jda.api.components.menu.MenuActionItem
 import net.dv8tion.jda.api.components.overflowmenu.OverflowMenuGroup
 import net.dv8tion.jda.api.components.overflowmenu.OverflowMenuGroupChildComponent
+import net.dv8tion.jda.api.entities.emoji.Emoji
 
 private val DUMMY_OVERFLOW_MENU_GROUP = OverflowMenuGroup.of(MenuActionItem.ofDefault("custom-id", "label"))
 
@@ -19,6 +20,15 @@ class InlineOverflowMenuGroup {
         }
 
     val components = mutableListOf<OverflowMenuGroupChildComponent>()
+
+    /** See [MenuActionItem.ofLink] */
+    fun linkItem(url: String, label: String, emoji: Emoji? = null, description: String? = null, disabled: Boolean = false) {
+        var item = MenuActionItem.ofLink(url, label, emoji, description)
+        if (disabled) {
+            item = item.asDisabled()
+        }
+        components += item
+    }
 
     fun build(): OverflowMenuGroup {
         return group.withComponents(components)
