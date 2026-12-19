@@ -1,6 +1,7 @@
 package io.github.freya022.botcommands.api.components
 
 import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
+import io.github.freya022.botcommands.api.components.annotations.JDAMenuActionItemListener
 import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
 import io.github.freya022.botcommands.api.core.Filter
 import io.github.freya022.botcommands.api.core.service.annotations.BService
@@ -104,7 +105,7 @@ interface ComponentInteractionFilter : Filter {
      * Checks if this component can be used, returns `null` if this filter passes,
      * or a reason for the rejection, used for logging purposes.
      *
-     * @param handlerName The persistent handler name, as declared in [JDAButtonListener]/[JDASelectMenuListener],
+     * @param handlerName The persistent handler name, as declared in [JDAButtonListener]/[JDASelectMenuListener]/[JDAMenuActionItemListener],
      *                    might be null if there is no handler defined, or is ephemeral.
      */
     @JvmSynthetic
@@ -115,7 +116,7 @@ interface ComponentInteractionFilter : Filter {
      * Checks if this component can be used, returns `null` if this filter passes,
      * or a reason for the rejection, used for logging purposes.
      *
-     * @param handlerName The persistent handler name, as declared in [JDAButtonListener]/[JDASelectMenuListener],
+     * @param handlerName The persistent handler name, as declared in [JDAButtonListener]/[JDASelectMenuListener]/[JDAMenuActionItemListener],
      *                    might be null if there is no handler defined, or is ephemeral.
      */
     fun check(event: GenericComponentInteractionCreateEvent, handlerName: String?): String? =
