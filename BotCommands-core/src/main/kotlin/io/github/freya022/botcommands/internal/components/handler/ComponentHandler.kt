@@ -2,6 +2,7 @@ package io.github.freya022.botcommands.internal.components.handler
 
 import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
 import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
+import io.github.freya022.botcommands.api.components.annotations.RequiresComponents
 import io.github.freya022.botcommands.api.components.serialization.SerializedComponentData
 import io.github.freya022.botcommands.api.components.serialization.exceptions.ComponentSerializationException
 import io.github.freya022.botcommands.api.core.BContext
@@ -56,7 +57,6 @@ internal class PersistentHandler private constructor(val handlerName: String, va
     }
 }
 
-@BService
 internal object PersistentHandlerComponentDataOptionCache {
     private val cache = ConcurrentHashMap<CacheKey, List<ComponentHandlerOption>>()
 
@@ -76,9 +76,13 @@ internal object PersistentHandlerComponentDataOptionCache {
         }
     }
 
-    @BEventListener
-    fun onShutdown(event: BShutdownEvent) {
-        cache.clear()
+    @BService
+    @RequiresComponents
+    class ShutdownListener {
+        @BEventListener
+        fun onShutdown(event: BShutdownEvent) {
+            cache.clear()
+        }
     }
 }
 

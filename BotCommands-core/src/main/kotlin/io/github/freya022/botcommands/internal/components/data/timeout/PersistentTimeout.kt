@@ -1,5 +1,6 @@
 package io.github.freya022.botcommands.internal.components.data.timeout
 
+import io.github.freya022.botcommands.api.components.annotations.RequiresComponents
 import io.github.freya022.botcommands.api.components.serialization.SerializedComponentData
 import io.github.freya022.botcommands.api.components.serialization.exceptions.ComponentSerializationException
 import io.github.freya022.botcommands.api.core.BContext
@@ -58,7 +59,6 @@ internal class PersistentTimeout private constructor(
     }
 }
 
-@BService
 internal object PersistentTimeoutComponentDataOptionCache {
     private val cache = ConcurrentHashMap<CacheKey, List<TimeoutHandlerOption>>()
 
@@ -76,8 +76,12 @@ internal object PersistentTimeoutComponentDataOptionCache {
         }
     }
 
-    @BEventListener
-    fun onShutdown(event: BShutdownEvent) {
-        cache.clear()
+    @BService
+    @RequiresComponents
+    class ShutdownListener {
+        @BEventListener
+        fun onShutdown(event: BShutdownEvent) {
+            cache.clear()
+        }
     }
 }
