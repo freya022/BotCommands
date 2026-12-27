@@ -100,7 +100,7 @@ class JacksonLocalizationMapReader private constructor(
         return null
     }
 
-    companion object {
+    companion {
 
         /**
          * Constructs a [JacksonLocalizationMapReader] with the given template function.
@@ -116,7 +116,6 @@ class JacksonLocalizationMapReader private constructor(
          *
          * @throws IllegalArgumentException If [folderName] starts with a `/`, or [extensions] is empty
          */
-        @JvmStatic
         @JvmOverloads
         fun create(
             objectMapper: ObjectMapper,
@@ -142,7 +141,6 @@ class JacksonLocalizationMapReader private constructor(
          *
          * @throws IllegalArgumentException If [folderName] starts with a `/`, or [extensions] is empty
          */
-        @JvmStatic
         @JvmOverloads
         fun createWithDefaultTemplate(
             context: BContext,

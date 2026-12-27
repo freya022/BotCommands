@@ -637,7 +637,7 @@ class Accumulator<T> internal constructor() {
 sealed interface MentionConfig {
     val type: MentionType
 
-    companion object {
+    companion {
         val ALL_USERS: MentionConfig = MassMentionConfig(MentionType.USER)
         val ALL_ROLES: MentionConfig = MassMentionConfig(MentionType.ROLE)
         val EVERYONE: MentionConfig = MassMentionConfig(MentionType.EVERYONE)
@@ -672,7 +672,7 @@ class WhitelistMentionConfig(
         }
     }
 
-    companion object {
+    companion {
 
         private val allowedTypes = EnumSet.of(MentionType.USER, MentionType.ROLE)
     }
@@ -706,7 +706,7 @@ data class Mentions(
         }
     }
 
-    companion object {
+    companion {
         fun default(): Mentions {
             val defaultTypes = MessageRequest.getDefaultMentions()
 

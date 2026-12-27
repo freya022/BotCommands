@@ -32,8 +32,7 @@ class ParameterType private constructor(val type: KType) {
         return type.hashCode()
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         @JvmOverloads
         fun ofClass(clazz: Class<*>, arguments: List<Class<*>> = listOf()) =
             ParameterType(
@@ -44,11 +43,9 @@ class ParameterType private constructor(val type: KType) {
                 )
             )
 
-        @JvmStatic
         @SkipJavaReflectionOverload
         fun ofKClass(clazz: KClass<*>) = ParameterType(clazz.starProjectedType)
 
-        @JvmStatic
         @SkipJavaReflectionOverload
         fun ofType(type: KType) = ParameterType(type)
     }

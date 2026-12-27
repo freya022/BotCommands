@@ -2,8 +2,6 @@ package io.github.freya022.botcommands.api.components.serialization
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.readValue
-import io.github.freya022.botcommands.api.components.serialization.SerializedComponentData.Companion.fromBytes
-import io.github.freya022.botcommands.api.components.serialization.SerializedComponentData.Companion.fromString
 import io.github.freya022.botcommands.api.core.reflect.KotlinTypeToken
 import io.github.freya022.botcommands.api.parameters.resolvers.ComponentParameterResolver
 
@@ -48,12 +46,11 @@ class SerializedComponentData private constructor(
         return "SerializedComponentData(bytes=${bytes.contentToString()})"
     }
 
-    companion object {
+    companion {
 
         /**
          * Creates a [SerializedComponentData] from the given bytes.
          */
-        @JvmStatic
         fun fromBytes(bytes: ByteArray): SerializedComponentData {
             return SerializedComponentData(bytes.clone())
         }
@@ -61,7 +58,6 @@ class SerializedComponentData private constructor(
         /**
          * Creates a [SerializedComponentData] from the given string.
          */
-        @JvmStatic
         fun fromString(string: String): SerializedComponentData {
             return SerializedComponentData(string.encodeToByteArray())
         }
@@ -72,7 +68,7 @@ class SerializedComponentData private constructor(
  * Serializes the given [value] as a [SerializedComponentData] encoded as a UTF-8 string.
  */
 fun ObjectMapper.writeValueAsComponentData(value: Any): SerializedComponentData =
-    fromBytes(writeValueAsBytes(value))
+    SerializedComponentData.fromBytes(writeValueAsBytes(value))
 
 /**
  * Deserializes the given UTF-8 encoded JSON object [data] as a [T] instance.

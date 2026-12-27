@@ -141,53 +141,43 @@ class InteractionConstraints private constructor() {
         return false
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         fun empty(): InteractionConstraints {
             return InteractionConstraints()
         }
 
-        @JvmStatic
         fun ofUserIds(vararg userIds: Long): InteractionConstraints {
             return empty().addUserIds(*userIds)
         }
 
-        @JvmStatic
         fun ofUserIds(userIds: Collection<Long>): InteractionConstraints {
             return empty().addUserIds(userIds)
         }
 
-        @JvmStatic
         fun ofUsers(vararg users: UserSnowflake): InteractionConstraints {
             return empty().addUsers(*users)
         }
 
-        @JvmStatic
         fun ofUsers(users: Collection<UserSnowflake>): InteractionConstraints {
             return empty().addUsers(users)
         }
 
-        @JvmStatic
         fun ofRoleIds(vararg roleIds: Long): InteractionConstraints {
             return empty().addRoleIds(*roleIds)
         }
 
-        @JvmStatic
         fun ofRoleIds(roleIds: Collection<Long>): InteractionConstraints {
             return empty().addRoleIds(roleIds)
         }
 
-        @JvmStatic
         fun ofRoles(vararg roles: Role): InteractionConstraints {
             return empty().addRoles(*roles)
         }
 
-        @JvmStatic
         fun ofRoles(roles: Collection<Role>): InteractionConstraints {
             return empty().addRoles(roles)
         }
 
-        @JvmStatic
         fun ofPermissions(vararg permissions: Permission): InteractionConstraints {
             return empty().addPermissions(*permissions)
         }

@@ -2,8 +2,6 @@ package io.github.freya022.botcommands.api.ratelimit
 
 import io.github.bucket4j.BucketConfiguration
 import io.github.bucket4j.distributed.proxy.ProxyManager
-import io.github.freya022.botcommands.api.ratelimit.RateLimiter.Companion.createDefault
-import io.github.freya022.botcommands.api.ratelimit.RateLimiter.Companion.createDefaultProxied
 import io.github.freya022.botcommands.api.ratelimit.bucket.BucketAccessor
 import io.github.freya022.botcommands.api.ratelimit.bucket.BucketConfigurationSupplier
 import io.github.freya022.botcommands.api.ratelimit.bucket.Buckets
@@ -25,7 +23,7 @@ import io.github.freya022.botcommands.internal.ratelimit.DefaultRateLimiter
  * @see createDefaultProxied
  */
 interface RateLimiter : BucketAccessor, RateLimitHandler {
-    companion object {
+    companion {
         /**
          * Creates a default [RateLimiter] implementation,
          * see [RateLimitHandler.createDefault] and [BucketAccessor.createInMemory] for details.
@@ -60,7 +58,6 @@ interface RateLimiter : BucketAccessor, RateLimitHandler {
          * @see RateLimitScope
          * @see Buckets
          */
-        @JvmStatic
         fun createDefault(scope: RateLimitScope, configurationSupplier: BucketConfigurationSupplier, deleteOnRefill: Boolean = true): RateLimiter =
             DefaultRateLimiter(scope, configurationSupplier, deleteOnRefill)
 
@@ -132,7 +129,6 @@ interface RateLimiter : BucketAccessor, RateLimitHandler {
          * @see RateLimitScope
          * @see Buckets
          */
-        @JvmStatic
         fun createDefaultProxied(
             scope: RateLimitScope,
             proxyManager: ProxyManager<String>,

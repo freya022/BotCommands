@@ -20,14 +20,12 @@ class DeclarationSite private constructor(
 ) {
     override fun toString(): String = string
 
-    companion object {
-        @JvmStatic
+    companion {
         @SkipJavaReflectionOverload("Expected to be supplied with an Executable's function")
         fun fromFunctionSignature(function: KFunction<*>): DeclarationSite {
             return DeclarationSite(function.shortSignature)
         }
 
-        @JvmStatic
         fun fromRaw(string: String) = DeclarationSite(string)
     }
 }

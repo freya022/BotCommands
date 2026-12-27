@@ -92,9 +92,8 @@ abstract class ParameterResolverFactory {
         return "${this.javaClass.shortQualifiedName} ; priority $priority (${supportedTypesStr.joinToString()})"
     }
 
-    companion object {
+    companion {
         // TODO docs
-        @JvmStatic
         fun inferSupportedResolversFrom(resolverType: Class<out IParameterResolver<*>>): List<Class<out IParameterResolver<*>>> {
             @Suppress("UNCHECKED_CAST")
             return resolverType

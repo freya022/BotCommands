@@ -62,11 +62,10 @@ data class ButtonContent(val style: ButtonStyle, val label: String?, val emoji: 
     @CheckReturnValue
     fun withDisabled(disabled: Boolean): ButtonContent = ButtonContent(style, label, emoji, disabled)
 
-    companion object {
+    companion {
         /**
          * Constructs a [ButtonContent] with a label.
          */
-        @JvmStatic
         fun fromLabel(style: ButtonStyle, label: String): ButtonContent {
             return ButtonContent(style, label, null, disabled = false)
         }
@@ -74,7 +73,6 @@ data class ButtonContent(val style: ButtonStyle, val label: String?, val emoji: 
         /**
          * Constructs a [ButtonContent] with an [Emoji].
          */
-        @JvmStatic
         fun fromEmoji(style: ButtonStyle, emoji: Emoji): ButtonContent {
             return ButtonContent(style, null, emoji, disabled = false)
         }
@@ -82,7 +80,6 @@ data class ButtonContent(val style: ButtonStyle, val label: String?, val emoji: 
         /**
          * Constructs a [ButtonContent] with a label and an [Emoji].
          */
-        @JvmStatic
         fun fromEmoji(style: ButtonStyle, label: String, emoji: Emoji): ButtonContent {
             return ButtonContent(style, label, emoji, disabled = false)
         }
@@ -91,7 +88,6 @@ data class ButtonContent(val style: ButtonStyle, val label: String?, val emoji: 
          * Constructs a [ButtonContent] with a Unicode emoji,
          * see [Emoji.fromUnicode] for accepted formats.
          */
-        @JvmStatic
         fun fromUnicode(style: ButtonStyle, unicode: String): ButtonContent {
             return ButtonContent(style, null, Emoji.fromUnicode(unicode), disabled = false)
         }

@@ -5,7 +5,6 @@ import io.github.freya022.botcommands.api.core.service.getService
 import io.github.freya022.botcommands.api.localization.Localization
 import io.github.freya022.botcommands.api.localization.LocalizationService
 import io.github.freya022.botcommands.api.localization.annotations.LocalizationBundle
-import io.github.freya022.botcommands.api.localization.context.LocalizationContext.Companion.builder
 import io.github.freya022.botcommands.api.localization.interaction.GuildLocaleProvider
 import io.github.freya022.botcommands.api.localization.interaction.UserLocaleProvider
 import io.github.freya022.botcommands.internal.localization.LocalizationContextImpl
@@ -226,12 +225,11 @@ interface LocalizationContext {
         }
     }
 
-    companion object {
+    companion {
         /**
          * Creates a new builder, using a [LocalizationService] retrieved from the provided context,
          * and the specified bundle name, from which the strings will be retrieved from.
          */
-        @JvmStatic
         fun builder(context: BContext, localizationBundle: String): Builder {
             return Builder(localizationService = context.getService(), localizationBundle)
         }
@@ -240,7 +238,6 @@ interface LocalizationContext {
          * Creates a new builder, using a [LocalizationService] and the specified bundle name,
          * from which the strings will be retrieved from.
          */
-        @JvmStatic
         fun builder(localizationService: LocalizationService, localizationBundle: String): Builder {
             return Builder(localizationService, localizationBundle)
         }

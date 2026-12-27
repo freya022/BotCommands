@@ -5,7 +5,6 @@ import io.github.freya022.botcommands.api.core.utils.simpleNestedName
 import io.github.freya022.botcommands.internal.core.service.provider.Instance
 import io.github.freya022.botcommands.internal.core.service.provider.ServiceProvider
 import io.github.freya022.botcommands.internal.core.service.provider.TimedInstantiation
-import io.github.freya022.botcommands.internal.core.service.stack.ServiceCreationStack.Companion.logger
 import java.util.ArrayDeque
 import java.util.Deque
 import kotlin.properties.Delegates
@@ -60,7 +59,7 @@ internal class TracedServiceCreationStack : ServiceCreationStack {
             children.forEach { it.print(indent + 1) }
         }
 
-        companion object {
+        companion {
             private val NO_VALUE = Any()
         }
     }
@@ -137,7 +136,7 @@ internal class TracedServiceCreationStack : ServiceCreationStack {
     }
 
     private fun <R> logOperations(serviceOperation: ServiceOperation<R>) {
-        logger.trace {
+        ServiceCreationStack.logger.trace {
             buildString { serviceOperation.print() }.trim()
         }
     }

@@ -26,7 +26,7 @@ internal class SpringServiceContainer internal constructor(private val applicati
 
     override fun <T : Any> tryGetService(clazz: KClass<T>): ServiceResult<T> {
         val provider = applicationContext.getBeanProvider(clazz.java, false)
-        return provider.ifAvailable?.let(ServiceResult.Companion::pass) ?:
+        return provider.ifAvailable?.let(ServiceResult::pass) ?:
             ErrorType.UNKNOWN.toResult("Spring said no for ${clazz.simpleNestedName}")
     }
 

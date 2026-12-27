@@ -18,11 +18,10 @@ import io.github.freya022.botcommands.internal.core.config.ConfigurationValue
 interface BLocalizationConfig : IConfig, BLocalizationConfigProps {
     override val configType get() = BLocalizationConfig::class.java
 
-    companion object {
+    companion {
         /**
          * Creates a new [BLocalizationConfigBuilder], you must [build][BLocalizationConfigBuilder.build] it and [register][BConfigBuilder.registerModule] it.
          */
-        @JvmStatic
         fun builder(): BLocalizationConfigBuilder {
             return BLocalizationConfigBuilder.create()
         }

@@ -16,8 +16,7 @@ class DefaultLocalizationMap(
         return "DefaultLocalizationMap(effectiveLocale=$effectiveLocale)"
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         @JvmName("create")
         operator fun invoke(
             request: LocalizationMapRequest,

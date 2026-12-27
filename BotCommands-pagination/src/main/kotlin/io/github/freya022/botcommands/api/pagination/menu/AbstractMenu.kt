@@ -38,8 +38,7 @@ abstract class AbstractMenu<E, T : AbstractMenu<E, T>> protected constructor(
         builder.useComponentsV2(false)
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         protected fun <E> makePages(
             entries: List<E>,
             transformer: EntryTransformer<E>,

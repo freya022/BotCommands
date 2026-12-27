@@ -58,7 +58,7 @@ class DefaultRateLimitHandler(
         suspend fun handle(instance: DefaultRateLimitHandler, context: RateLimitingContext, probe: ConsumptionProbe): Boolean
     }
 
-    companion object {
+    companion {
         private val logger = KotlinLogging.logger { }
 
         val deleteScope = namedDefaultScope("Rate limit message delete", 1, isDaemon = true)

@@ -6,7 +6,7 @@ interface RestartClassLoaderAdapter {
 
     fun publicDefineClass(name: String, bytes: ByteArray): Class<*>
 
-    companion object {
+    companion {
 
         private val factories: List<RestartClassLoaderAdapterFactory> =
             ServiceLoader

@@ -107,9 +107,8 @@ class ServiceError private constructor(
         }
     }
 
-    companion object {
+    companion {
 
-        @JvmStatic
         fun fromErrors(errors: List<ServiceError>): ServiceError {
             return errors.first().withSiblings(errors.drop(1))
         }
@@ -159,14 +158,11 @@ class ServiceResult<out T : Any> private constructor(val service: T?, val servic
         else -> "ServiceResult[Fail](serviceError=${serviceError!!.toSimpleString()})"
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         fun <T : Any> pass(service: T) = ServiceResult(service, null)
 
-        @JvmStatic
         fun <T : Any> fail(error: ServiceError) = ServiceResult<T>(null, error)
 
-        @JvmStatic
         fun <T : Any> fail(errors: List<ServiceError>) = fail<T>(ServiceError.fromErrors(errors))
     }
 }

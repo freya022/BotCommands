@@ -39,13 +39,11 @@ class ServiceSupplier<T : Any>(
         return "ServiceSupplier(primaryType=$primaryType, name='$name', additionalTypes=$additionalTypes, isPrimary=$isPrimary, isLazy=$isLazy, priority=$priority, annotations=$annotations)"
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         fun defaultName(clazz: KClass<*>): String {
             return clazz.simpleNestedName.replaceFirstChar { it.lowercase() }
         }
 
-        @JvmStatic
         fun defaultName(clazz: Class<*>): String {
             return clazz.simpleNestedName.replaceFirstChar { it.lowercase() }
         }
@@ -55,7 +53,6 @@ class ServiceSupplier<T : Any>(
          *
          * @param primaryType The type as which the service will be *registered* as
          */
-        @JvmStatic
         fun <T : Any> builder(primaryType: KClass<T>): ServiceSupplierBuilder<T> {
             return ServiceSupplierBuilder(primaryType)
         }
@@ -65,7 +62,6 @@ class ServiceSupplier<T : Any>(
          *
          * @param primaryType The type as which the service will be *registered* as
          */
-        @JvmStatic
         fun <T : Any> builder(primaryType: Class<T>): ServiceSupplierBuilder<T> {
             return ServiceSupplierBuilder(primaryType.kotlin)
         }

@@ -11,11 +11,10 @@ import io.github.freya022.botcommands.api.ratelimit.RateLimitingContext
 interface BucketConfigurationSupplier {
     fun getConfiguration(context: RateLimitingContext): BucketConfiguration
 
-    companion object {
+    companion {
         /**
          * Creates a [BucketConfigurationSupplier] which always returns the given [bucketConfiguration].
          */
-        @JvmStatic
         fun constant(bucketConfiguration: BucketConfiguration): BucketConfigurationSupplier =
             ConstantBucketConfigurationSupplier(bucketConfiguration)
     }

@@ -39,11 +39,10 @@ interface BComponentsConfig : IConfig, BComponentsConfigProps {
 
     override val configType get() = BComponentsConfig::class.java
 
-    companion object {
+    companion {
         /**
          * Creates a new [BComponentsConfigBuilder], you must [build][BComponentsConfigBuilder.build] it and [register][BConfigBuilder.registerModule] it.
          */
-        @JvmStatic
         fun builder(): BComponentsConfigBuilder {
             return BComponentsConfigBuilder.create()
         }

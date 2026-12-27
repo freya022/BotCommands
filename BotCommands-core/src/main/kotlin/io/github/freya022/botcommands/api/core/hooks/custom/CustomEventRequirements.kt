@@ -29,12 +29,11 @@ interface CustomEventRequirements {
      */
     fun getIntents(): Set<GatewayIntent>
 
-    companion object {
+    companion {
 
         /**
          * Creates an instance from the given intents.
          */
-        @JvmStatic
         fun from(vararg intents: GatewayIntent): CustomEventRequirements {
             return from(intents.toEnumSet())
         }
@@ -42,7 +41,6 @@ interface CustomEventRequirements {
         /**
          * Creates an instance from the given intents.
          */
-        @JvmStatic
         fun from(intents: Collection<GatewayIntent>): CustomEventRequirements {
             if (intents.isEmpty())
                 return none()
@@ -55,7 +53,6 @@ interface CustomEventRequirements {
          *
          * This is a shortcut to as `from(GatewayIntent.fromEvents(events))`.
          */
-        @JvmStatic
         @SafeVarargs
         fun fromEvents(vararg events: Class<out GenericEvent>): CustomEventRequirements {
             return from(GatewayIntent.fromEvents(*events))
@@ -66,7 +63,6 @@ interface CustomEventRequirements {
          *
          * This is a shortcut to as `from(GatewayIntent.fromEvents(events))`.
          */
-        @JvmStatic
         fun fromEvents(events: Collection<Class<out GenericEvent>>): CustomEventRequirements {
             return from(GatewayIntent.fromEvents(events))
         }
@@ -84,13 +80,11 @@ interface CustomEventRequirements {
         /**
          * Creates an instance indicating the event has no requirements.
          */
-        @JvmStatic
         fun none(): CustomEventRequirements = EmptyCustomEventRequirements
 
         /**
          * Creates an instance indicating the event is unknown to the requirement provider.
          */
-        @JvmStatic
         fun unknown(): CustomEventRequirements = UnknownCustomEventRequirements
     }
 }

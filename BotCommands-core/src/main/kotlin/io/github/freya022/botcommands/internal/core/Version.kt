@@ -37,20 +37,20 @@ class Version private constructor(
         return 0
     }
 
-    companion object {
+    companion {
         private val logger = KotlinLogging.logger { }
         private val versionPattern = Regex("""(\d+)\.(\d+)\.(\d+)(?:-(\w+)\.(\d+))?(?:_\w*)?""")
         private val classifiers = listOf("alpha", "beta")
 
         fun checkVersions() {
             val requiredJdaVersionStr = BCInfo.BUILD_JDA_VERSION
-            val requiredJdaVersion = getOrNull(requiredJdaVersionStr) ?: let {
+            val requiredJdaVersion = getOrNull(requiredJdaVersionStr) ?: run {
                 logger.warn { "Unrecognized built-with JDA version: $requiredJdaVersionStr" }
                 return
             }
 
             val currentJdaVersionStr = JDAInfo.VERSION
-            val currentJdaVersion = getOrNull(currentJdaVersionStr) ?: let {
+            val currentJdaVersion = getOrNull(currentJdaVersionStr) ?: run {
                 logger.warn { "Unrecognized JDA version: $currentJdaVersionStr" }
                 return
             }

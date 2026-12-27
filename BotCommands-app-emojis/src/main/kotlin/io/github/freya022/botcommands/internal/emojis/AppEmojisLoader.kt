@@ -16,7 +16,6 @@ import io.github.freya022.botcommands.api.emojis.exceptions.EmojiAlreadyExistsEx
 import io.github.freya022.botcommands.api.emojis.exceptions.NoEmojiResourceException
 import io.github.freya022.botcommands.api.emojis.exceptions.NonUniqueEmojiResourceException
 import io.github.freya022.botcommands.api.emojis.exceptions.OutOfAppEmojisException
-import io.github.freya022.botcommands.internal.emojis.AppEmojisLoader.Companion.register
 import io.github.freya022.botcommands.internal.utils.*
 import io.github.oshai.kotlinlogging.KotlinLogging
 import net.dv8tion.jda.api.JDA

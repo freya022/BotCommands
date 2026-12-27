@@ -7,7 +7,7 @@ internal enum class ComponentType(val key: Int) {
     BUTTON(1),
     SELECT_MENU(2);
 
-    companion object {
+    companion {
         fun fromId(key: Int): ComponentType {
             return entries.find { it.key == key } ?: throwArgument("Unknown ComponentType: $key")
         }

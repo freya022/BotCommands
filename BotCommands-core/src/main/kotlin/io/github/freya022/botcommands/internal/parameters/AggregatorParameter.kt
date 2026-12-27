@@ -16,7 +16,7 @@ interface AggregatorParameter {
 
     fun toOptionParameter(optionFunction: KFunction<*>, parameterName: String): OptionParameter
 
-    companion object {
+    companion {
         internal fun fromUserAggregate(aggregator: KFunction<*>, parameterName: String): AggregatorParameter =
             UserAggregatorParameter(aggregator, parameterName)
 

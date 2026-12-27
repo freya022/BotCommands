@@ -6,8 +6,7 @@ import kotlin.math.log10
 fun interface RowPrefixSupplier {
     fun apply(entryNum: Int, maxEntries: Int): String
 
-    companion object {
-        @JvmStatic
+    companion {
         val paddedNumberPrefix = RowPrefixSupplier { entryNum: Int, maxEntry: Int ->
             val spaces = getPadding(entryNum, maxEntry)
             "`" + " ".repeat(spaces) + entryNum + ".` "
@@ -21,7 +20,6 @@ fun interface RowPrefixSupplier {
          *
          * @return The number of padding spaces needed
          */
-        @JvmStatic
         fun getPadding(entryNum: Int, maxEntry: Int): Int {
             require(entryNum > 0)
 

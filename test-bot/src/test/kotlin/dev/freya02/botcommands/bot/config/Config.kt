@@ -28,7 +28,7 @@ data class Config(val token: String,
         open fun config(): Config = instance
     }
 
-    companion object {
+    companion {
         private val logger = KotlinLogging.logger { }
 
         private val configFilePath: Path = Environment.configFolder.resolve("config.json")

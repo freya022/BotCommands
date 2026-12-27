@@ -49,11 +49,10 @@ interface BApplicationConfig : IConfig, BApplicationConfigProps {
 
     override val configType get() = BApplicationConfig::class.java
 
-    companion object {
+    companion {
         /**
          * Creates a new [BApplicationConfigBuilder], you must [build][BApplicationConfigBuilder.build] it and [register][BConfigBuilder.registerModule] it.
          */
-        @JvmStatic
         fun builder(): BApplicationConfigBuilder {
             return BApplicationConfigBuilder.create()
         }

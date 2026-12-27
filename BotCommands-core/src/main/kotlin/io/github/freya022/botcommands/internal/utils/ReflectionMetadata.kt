@@ -345,7 +345,7 @@ private class ReflectionMetadataScanner private constructor(
     private val Executable.isSuspend: Boolean
         get() = parameters.any { it.type == Continuation::class.java }
 
-    companion object {
+    companion {
         fun scan(
             config: BConfig,
             bootstrap: BotCommandsBootstrap,

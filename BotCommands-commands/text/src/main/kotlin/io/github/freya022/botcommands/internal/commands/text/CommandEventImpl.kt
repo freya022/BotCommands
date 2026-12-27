@@ -9,10 +9,7 @@ import io.github.freya022.botcommands.api.core.utils.loggerOf
 import io.github.freya022.botcommands.api.localization.text.LocalizableTextCommand
 import io.github.freya022.botcommands.api.ratelimit.CancellableRateLimit
 import io.github.freya022.botcommands.api.utils.RichTextFinder
-import io.github.freya022.botcommands.api.utils.RichTextFinder.RichText
 import io.github.freya022.botcommands.api.utils.RichTextType
-import io.github.freya022.botcommands.internal.commands.text.CommandEventImpl.Companion.component1
-import io.github.freya022.botcommands.internal.commands.text.CommandEventImpl.Companion.component2
 import io.github.freya022.botcommands.internal.commands.text.TextUtils.findEntity
 import io.github.freya022.botcommands.internal.utils.throwArgument
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -116,10 +113,8 @@ internal class CommandEventImpl private constructor(
         throw BadIdException()
     }
 
-    companion object {
+    companion {
         private val idRegex = Regex("(\\d+)")
-
-        private operator fun RichText.component1(): String = substring
 
         private suspend fun tryGetId(mention: String, idToMentionableFunc: suspend (Long) -> IMentionable?): IMentionable? {
             return idRegex.find(mention)
@@ -127,7 +122,6 @@ internal class CommandEventImpl private constructor(
                 ?.toLong()
                 ?.let { idToMentionableFunc(it) }
         }
-        private operator fun RichText.component2(): RichTextType = type
 
         internal suspend fun create(
             context: BContext,

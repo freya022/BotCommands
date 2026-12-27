@@ -12,8 +12,7 @@ data class SelectContent(val label: String, val description: String?, val emoji:
         return selectOption
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         @JvmOverloads
         fun of(label: String, description: String? = null, emoji: Emoji? = null): SelectContent {
             return SelectContent(label, description, emoji)

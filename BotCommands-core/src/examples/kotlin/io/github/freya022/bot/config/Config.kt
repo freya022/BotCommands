@@ -26,7 +26,7 @@ data class Config(val token: String,
     @get:JvmName("isDevModeEnabled")
     val enableDevMode: Boolean get() = false
 
-    companion object {
+    companion {
         private val logger = KotlinLogging.logger { }
 
         private val configFilePath: Path = Environment.configFolder.resolve("config.json")

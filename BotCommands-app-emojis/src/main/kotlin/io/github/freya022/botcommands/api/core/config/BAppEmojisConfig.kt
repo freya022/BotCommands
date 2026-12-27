@@ -23,11 +23,10 @@ interface BAppEmojisConfig : IConfig, BAppEmojisConfigProps {
 
     override val configType get() = BAppEmojisConfig::class.java
 
-    companion object {
+    companion {
         /**
          * Creates a new [BAppEmojisConfigBuilder], you must [build][BAppEmojisConfigBuilder.build] it and [register][BConfigBuilder.registerModule] it.
          */
-        @JvmStatic
         fun builder(): BAppEmojisConfigBuilder {
             return BAppEmojisConfigBuilder.create()
         }

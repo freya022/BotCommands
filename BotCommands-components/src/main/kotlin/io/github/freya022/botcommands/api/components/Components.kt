@@ -47,7 +47,7 @@ import kotlin.time.toKotlinDuration
 @BService
 @RequiresComponents
 class Components internal constructor(componentController: ComponentController) : AbstractComponentFactory(componentController) {
-    companion object {
+    companion {
         /**
          * The default timeout for ephemeral components and component groups.
          *
@@ -61,7 +61,6 @@ class Components internal constructor(componentController: ComponentController) 
          *
          * `null`, non-positive and infinite durations are considered as a disabled timeout.
          */
-        @JvmStatic
         fun getDefaultEphemeralTimeout(): JavaDuration? = defaultEphemeralTimeout?.toJavaDuration()
 
         /**
@@ -69,7 +68,6 @@ class Components internal constructor(componentController: ComponentController) 
          *
          * `null`, non-positive and infinite durations are considered as a disabled timeout.
          */
-        @JvmStatic
         fun setDefaultEphemeralTimeout(timeout: JavaDuration?) {
             defaultEphemeralTimeout = timeout?.toKotlinDuration()
         }
@@ -87,7 +85,6 @@ class Components internal constructor(componentController: ComponentController) 
          *
          * `null`, non-positive and infinite durations are considered as a disabled timeout.
          */
-        @JvmStatic
         fun getDefaultPersistentTimeout(): JavaDuration? = defaultPersistentTimeout?.toJavaDuration()
 
         /**
@@ -95,7 +92,6 @@ class Components internal constructor(componentController: ComponentController) 
          *
          * `null`, non-positive and infinite durations are considered as a disabled timeout.
          */
-        @JvmStatic
         fun setDefaultPersistentTimeout(timeout: JavaDuration?) {
             defaultPersistentTimeout = timeout?.toKotlinDuration()
         }

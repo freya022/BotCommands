@@ -21,11 +21,10 @@ import io.github.freya022.botcommands.internal.core.config.ConfigDSL
 interface BModalsConfig : IConfig, BModalsConfigProps {
     override val configType get() = BModalsConfig::class.java
 
-    companion object {
+    companion {
         /**
          * Creates a new [BModalsConfigBuilder], you must [build][BModalsConfigBuilder.build] it and [register][BConfigBuilder.registerModule] it.
          */
-        @JvmStatic
         fun builder(): BModalsConfigBuilder {
             return BModalsConfigBuilder.create()
         }

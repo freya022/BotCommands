@@ -301,7 +301,7 @@ internal class ApplicationCommandsUpdater private constructor(
 
     private fun Collection<CommandData>.toJsonBytes(): ByteArray = DataArray.fromCollection(this).toJson()
 
-    companion object {
+    companion {
         private val mapper = ObjectMapper()
 
         fun ofGlobal(context: BContextImpl, manager: GlobalApplicationCommandManager): ApplicationCommandsUpdater {

@@ -2,7 +2,6 @@ package io.github.freya022.botcommands.api.ratelimit.bucket
 
 import io.github.freya022.botcommands.api.ratelimit.RateLimitScope
 import io.github.freya022.botcommands.api.ratelimit.RateLimitingContext
-import io.github.freya022.botcommands.api.ratelimit.bucket.BucketKeySupplier.Companion.createDefault
 import io.github.freya022.botcommands.internal.ratelimit.DefaultBucketKeySupplier
 
 /**
@@ -24,14 +23,13 @@ interface BucketKeySupplier {
     data class PlaceKey(val identifier: String, val id: Long): Key
     data class UserAtPlaceKey(val identifier: String, val placeId: Long, val userId: Long): Key
 
-    companion object {
+    companion {
         /**
          * Creates a default [BucketKeySupplier] implementation,
          * creating bucket keys based on the interaction context and the configured [scope][RateLimitScope].
          *
          * @param scope The scope on which the rate limit should be applied to
          */
-        @JvmStatic
         fun createDefault(scope: RateLimitScope): BucketKeySupplier {
             return DefaultBucketKeySupplier(scope)
         }

@@ -28,11 +28,10 @@ import net.dv8tion.jda.api.entities.emoji.Emoji
 interface BTextConfig : IConfig, BTextConfigProps {
     override val configType get() = BTextConfig::class.java
 
-    companion object {
+    companion {
         /**
          * Creates a new [BTextConfigBuilder], you must [build][BTextConfigBuilder.build] it and [register][BConfigBuilder.registerModule] it.
          */
-        @JvmStatic
         fun builder(): BTextConfigBuilder {
             return BTextConfigBuilder.create()
         }

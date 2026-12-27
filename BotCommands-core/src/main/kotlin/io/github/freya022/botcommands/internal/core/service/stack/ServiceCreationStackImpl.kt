@@ -5,7 +5,6 @@ import io.github.freya022.botcommands.api.core.utils.simpleNestedName
 import io.github.freya022.botcommands.internal.core.service.provider.Instance
 import io.github.freya022.botcommands.internal.core.service.provider.ServiceProvider
 import io.github.freya022.botcommands.internal.core.service.provider.TimedInstantiation
-import io.github.freya022.botcommands.internal.core.service.stack.ServiceCreationStack.Companion.logger
 import java.util.ArrayDeque
 import java.util.Deque
 import kotlin.time.DurationUnit
@@ -39,7 +38,7 @@ internal class ServiceCreationStackImpl : ServiceCreationStack {
 
         try {
             val [instance, duration] = block()
-            logger.trace {
+            ServiceCreationStack.logger.trace {
                 val instanceTypeName = instance.javaClass.simpleNestedName
                 val loadedAsTypes = provider.types.joinToString(prefix = "[", postfix = "]") { it.simpleNestedName }
                 val durationStr = duration.toString(DurationUnit.MILLISECONDS, decimals = 3)

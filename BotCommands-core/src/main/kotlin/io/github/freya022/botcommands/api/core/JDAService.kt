@@ -1,9 +1,6 @@
 package io.github.freya022.botcommands.api.core
 
 import io.github.freya022.botcommands.api.BCInfo
-import io.github.freya022.botcommands.api.core.JDAService.Companion.defaultIntents
-import io.github.freya022.botcommands.api.core.JDAService.Companion.getDefaultRestConfig
-import io.github.freya022.botcommands.api.core.JDAService.Companion.getDefaultRestRateLimiter
 import io.github.freya022.botcommands.api.core.annotations.BEventListener
 import io.github.freya022.botcommands.api.core.conditions.RequiredIntents
 import io.github.freya022.botcommands.api.core.events.BReadyEvent
@@ -248,7 +245,7 @@ abstract class JDAService {
         enableCache(cacheFlags)
     }
 
-    companion object {
+    companion {
         /**
          * Returns the default JDA intents.
          *
@@ -256,7 +253,6 @@ abstract class JDAService {
          *
          * @see GatewayIntent.DEFAULT
          */
-        @JvmStatic
         val defaultIntents: EnumSet<GatewayIntent>
             get() = GatewayIntent.getIntents(GatewayIntent.DEFAULT)
 
@@ -265,7 +261,6 @@ abstract class JDAService {
          *
          * @see GatewayIntent.DEFAULT
          */
-        @JvmStatic
         fun defaultIntents(vararg additionalIntents: GatewayIntent): EnumSet<GatewayIntent> {
             val intents = defaultIntents
             intents.addAll(additionalIntents)
@@ -275,7 +270,6 @@ abstract class JDAService {
         /**
          * Returns a [RestConfig] which uses the [default REST rate limiter][getDefaultRestRateLimiter].
          */
-        @JvmStatic
         fun getDefaultRestConfig(): RestConfig {
             return RestConfig()
                 .setUserAgentSuffix("[${BCInfo.GITHUB}, ${BCInfo.VERSION}]")
@@ -286,7 +280,6 @@ abstract class JDAService {
          * Returns a [PriorityGlobalRestRateLimiter] with 50 requests/s,
          * using a [SequentialRestRateLimiter] as its [delegate][PriorityGlobalRestRateLimiter.delegate].
          */
-        @JvmStatic
         fun getDefaultRestRateLimiter(rlConfig: RateLimitConfig): RestRateLimiter {
             return PriorityGlobalRestRateLimiter(tokens = 50, SequentialRestRateLimiter(rlConfig))
         }
@@ -300,7 +293,7 @@ abstract class JDAService {
  * - The event manager is set to the framework's instance
  * - The intents are set to [JDAService.intents].
  * - In addition to the default-configured cache flags, [JDAService.cacheFlags] are added.
- * - The [REST Config][JDABuilder.setRestConfig] is set to [getDefaultRestConfig].
+ * - The [REST Config][JDABuilder.setRestConfig] is set to [JDAService.getDefaultRestConfig].
  *
  * You must not change intents, cache flags nor event manager using the builder.
  *
@@ -312,7 +305,7 @@ inline fun JDAService.light(
     memberCachePolicy: MemberCachePolicy? = null,
     chunkingFilter: ChunkingFilter? = null,
     activity: Activity? = null,
-    restConfig: RestConfig? = getDefaultRestConfig(),
+    restConfig: RestConfig? = JDAService.getDefaultRestConfig(),
     block: JDABuilder.() -> Unit = {},
 ): JDA {
     return JDABuilder.createLight(token, intents)
@@ -329,7 +322,7 @@ inline fun JDAService.light(
  * - The event manager is set to the framework's instance
  * - The intents are set to [JDAService.intents].
  * - In addition to the default-configured cache flags, [JDAService.cacheFlags] are added.
- * - The [REST Config][JDABuilder.setRestConfig] is set to [getDefaultRestConfig].
+ * - The [REST Config][JDABuilder.setRestConfig] is set to [JDAService.getDefaultRestConfig].
  *
  * You must not change intents, cache flags nor event manager using the builder.
  *
@@ -341,7 +334,7 @@ inline fun JDAService.default(
     memberCachePolicy: MemberCachePolicy? = null,
     chunkingFilter: ChunkingFilter? = null,
     activity: Activity? = null,
-    restConfig: RestConfig? = getDefaultRestConfig(),
+    restConfig: RestConfig? = JDAService.getDefaultRestConfig(),
     block: JDABuilder.() -> Unit = {},
 ): JDA {
     return JDABuilder.createDefault(token, intents)
@@ -358,7 +351,7 @@ inline fun JDAService.default(
  * - The event manager is set to the framework's instance
  * - The intents are set to [JDAService.intents].
  * - In addition to the default-configured cache flags, [JDAService.cacheFlags] are added.
- * - The [REST Config][JDABuilder.setRestConfig] is set to [getDefaultRestConfig].
+ * - The [REST Config][JDABuilder.setRestConfig] is set to [JDAService.getDefaultRestConfig].
  *
  * You must not change intents, cache flags nor event manager using the builder.
  *
@@ -370,7 +363,7 @@ inline fun JDAService.create(
     memberCachePolicy: MemberCachePolicy? = null,
     chunkingFilter: ChunkingFilter? = null,
     activity: Activity? = null,
-    restConfig: RestConfig? = getDefaultRestConfig(),
+    restConfig: RestConfig? = JDAService.getDefaultRestConfig(),
     block: JDABuilder.() -> Unit = {},
 ): JDA {
     return JDABuilder.create(token, intents)
@@ -402,7 +395,7 @@ internal fun JDABuilder.configure(
  * - The event manager is set to the framework's instance
  * - The intents are set to [JDAService.intents].
  * - In addition to the default-configured cache flags, [JDAService.cacheFlags] are added.
- * - The [REST Config][DefaultShardManagerBuilder.setRestConfig] is set to [getDefaultRestConfig].
+ * - The [REST Config][DefaultShardManagerBuilder.setRestConfig] is set to [JDAService.getDefaultRestConfig].
  *
  * You must not change intents, cache flags nor event manager using the builder.
  */
@@ -415,7 +408,7 @@ inline fun JDAService.lightSharded(
     memberCachePolicy: MemberCachePolicy? = null,
     chunkingFilter: ChunkingFilter? = null,
     noinline activityProvider: ((shardId: Int) -> Activity)? = null,
-    restConfig: RestConfig? = getDefaultRestConfig(),
+    restConfig: RestConfig? = JDAService.getDefaultRestConfig(),
     block: DefaultShardManagerBuilder.() -> Unit = {}
 ): ShardManager {
     return DefaultShardManagerBuilder.createLight(token, intents)
@@ -432,7 +425,7 @@ inline fun JDAService.lightSharded(
  * - The event manager is set to the framework's instance
  * - The intents are set to [JDAService.intents].
  * - In addition to the default-configured cache flags, [JDAService.cacheFlags] are added.
- * - The [REST Config][DefaultShardManagerBuilder.setRestConfig] is set to [getDefaultRestConfig].
+ * - The [REST Config][DefaultShardManagerBuilder.setRestConfig] is set to [JDAService.getDefaultRestConfig].
  *
  * You must not change intents, cache flags nor event manager using the builder.
  */
@@ -445,7 +438,7 @@ inline fun JDAService.defaultSharded(
     memberCachePolicy: MemberCachePolicy? = null,
     chunkingFilter: ChunkingFilter? = null,
     noinline activityProvider: ((shardId: Int) -> Activity)? = null,
-    restConfig: RestConfig? = getDefaultRestConfig(),
+    restConfig: RestConfig? = JDAService.getDefaultRestConfig(),
     block: DefaultShardManagerBuilder.() -> Unit = {}
 ): ShardManager {
     return DefaultShardManagerBuilder.createDefault(token, intents)
@@ -462,7 +455,7 @@ inline fun JDAService.defaultSharded(
  * - The event manager is set to the framework's instance
  * - The intents are set to [JDAService.intents].
  * - In addition to the default-configured cache flags, [JDAService.cacheFlags] are added.
- * - The [REST Config][DefaultShardManagerBuilder.setRestConfig] is set to [getDefaultRestConfig].
+ * - The [REST Config][DefaultShardManagerBuilder.setRestConfig] is set to [JDAService.getDefaultRestConfig].
  *
  * You must not change intents, cache flags nor event manager using the builder.
  */
@@ -475,7 +468,7 @@ inline fun JDAService.createSharded(
     memberCachePolicy: MemberCachePolicy? = null,
     chunkingFilter: ChunkingFilter? = null,
     noinline activityProvider: ((shardId: Int) -> Activity)? = null,
-    restConfig: RestConfig? = getDefaultRestConfig(),
+    restConfig: RestConfig? = JDAService.getDefaultRestConfig(),
     block: DefaultShardManagerBuilder.() -> Unit = {}
 ): ShardManager {
     return DefaultShardManagerBuilder.create(token, intents)

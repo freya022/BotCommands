@@ -197,7 +197,7 @@ class AppEmojisTest : AbstractAppEmojisTest() {
 
     @Test
     fun `Cannot exceed app emoji limit`() {
-        mockkObject(AppEmojisLoader.Companion) {
+        mockkStatic(AppEmojisLoader::class) {
             every { AppEmojisLoader.maxAppEmojis } returns 1
 
             AppEmojisLoader.register(EXAMPLE_BASE_PATH, EXAMPLE_ASSET_PATTERN, EXAMPLE_EMOJI_NAME, TEST_IDENTIFIER)
@@ -225,7 +225,7 @@ class AppEmojisTest : AbstractAppEmojisTest() {
             every { createApplicationEmoji(any(), any()).complete() } returns mockk()
         }
 
-        mockkObject(AppEmojisLoader.Companion) {
+        mockkStatic(AppEmojisLoader::class) {
             every { AppEmojisLoader.maxAppEmojis } returns 1
 
             withScannedResources(
@@ -267,7 +267,7 @@ class AppEmojisTest : AbstractAppEmojisTest() {
             every { createApplicationEmoji(any(), any()).complete() } returns mockk()
         }
 
-        mockkObject(AppEmojisLoader.Companion) {
+        mockkStatic(AppEmojisLoader::class) {
             every { AppEmojisLoader.maxAppEmojis } returns 2
 
             assertDoesNotThrow {
@@ -300,7 +300,7 @@ class AppEmojisTest : AbstractAppEmojisTest() {
             every { retrieveApplicationEmojis().complete() } returns listOf(existingEmoji)
         }
 
-        mockkObject(AppEmojisLoader.Companion) {
+        mockkStatic(AppEmojisLoader::class) {
             every { AppEmojisLoader.maxAppEmojis } returns 1
 
             val ex = assertThrows<OutOfAppEmojisException> {
@@ -363,7 +363,7 @@ class AppEmojiRegistrationValuesTest : AbstractAppEmojisTest() {
     @MethodSource("Base paths")
     @ParameterizedTest
     fun `Base path optional override`(initializer: () -> Unit, expectedBasePath: String) {
-        mockkObject(AppEmojisLoader) {
+        mockkStatic(AppEmojisLoader::class) {
             val basePath = slot<String>()
             every { AppEmojisLoader.register(capture(basePath), any(), any(), any()) } just runs
 
@@ -387,7 +387,7 @@ class AppEmojiRegistrationValuesTest : AbstractAppEmojisTest() {
     @MethodSource("Asset patterns")
     @ParameterizedTest
     fun `Asset pattern optional override`(initializer: () -> Unit, expectedAssetPattern: String) {
-        mockkObject(AppEmojisLoader) {
+        mockkStatic(AppEmojisLoader::class) {
             val assetPattern = slot<String>()
             every { AppEmojisLoader.register(any(), capture(assetPattern), any(), any()) } just runs
 
@@ -411,7 +411,7 @@ class AppEmojiRegistrationValuesTest : AbstractAppEmojisTest() {
     @MethodSource("Emoji names")
     @ParameterizedTest
     fun `Emoji name optional override`(initializer: () -> Unit, expectedEmojiName: String) {
-        mockkObject(AppEmojisLoader) {
+        mockkStatic(AppEmojisLoader::class) {
             val emojiName = slot<String>()
             every { AppEmojisLoader.register(any(), any(), capture(emojiName), any()) } just runs
 
@@ -422,20 +422,17 @@ class AppEmojiRegistrationValuesTest : AbstractAppEmojisTest() {
         }
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         fun `Base paths`(): List<Arguments> = listOf(
             Arguments.of({ AnnotationBasePath }, EXAMPLE_BASE_PATH),
             Arguments.of({ CustomBasePath }, EXAMPLE_BASE_PATH_2),
         )
 
-        @JvmStatic
         fun `Asset patterns`(): List<Arguments> = listOf(
             Arguments.of({ DefaultAssetPattern }, "emoji1.**"),
             Arguments.of({ CustomAssetPattern }, EXAMPLE_ASSET_PATTERN),
         )
 
-        @JvmStatic
         fun `Emoji names`(): List<Arguments> = listOf(
             Arguments.of({ DefaultEmojiName }, "emoji1"),
             Arguments.of({ CustomEmojiName }, EXAMPLE_EMOJI_NAME),

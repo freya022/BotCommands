@@ -40,7 +40,7 @@ internal value class TimedInstantiation<R : Instance> private constructor(privat
     operator fun component1() = instance
     operator fun component2() = duration
 
-    companion object {
+    companion {
         inline fun <R : Instance> of(block: () -> R): TimedInstantiation<R> {
             return TimedInstantiation(measureTimedValue(block))
         }
@@ -84,7 +84,7 @@ internal sealed interface ServiceProvider : Comparable<ServiceProvider> {
         return providerKey.compareTo(other.providerKey)
     }
 
-    companion object {
+    companion {
         internal val nullServiceError = ErrorType.UNKNOWN.toError("Returning a sentinel service error is impossible")
     }
 }

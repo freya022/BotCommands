@@ -154,7 +154,7 @@ value class RestResult<out T> @PublishedApi internal constructor(
         else -> "Success($value)"
     }
 
-    companion object {
+    companion {
         /**
          * Returns an instance that encapsulates the given [value] as successful value.
          */

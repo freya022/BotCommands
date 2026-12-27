@@ -1,7 +1,6 @@
 package io.github.freya022.botcommands.api.modals
 
 import io.github.freya022.botcommands.api.core.service.annotations.InterfacedService
-import io.github.freya022.botcommands.api.modals.Modals.Companion.defaultTimeout
 import java.time.Duration as JavaDuration
 import javax.annotation.CheckReturnValue
 import kotlin.contracts.ExperimentalContracts
@@ -33,16 +32,14 @@ interface Modals {
     @CheckReturnValue
     fun create(title: String): ModalBuilder
 
-    companion object {
+    companion {
         @JvmSynthetic
         var defaultTimeout: Duration = 15.minutes
 
-        @JvmStatic
         fun getDefaultTimeout(): JavaDuration = defaultTimeout.toJavaDuration()
 
-        @JvmStatic
         fun setDefaultTimeout(defaultTimeout: JavaDuration) {
-            this.defaultTimeout = defaultTimeout.toKotlinDuration()
+            Modals.defaultTimeout = defaultTimeout.toKotlinDuration()
         }
     }
 }

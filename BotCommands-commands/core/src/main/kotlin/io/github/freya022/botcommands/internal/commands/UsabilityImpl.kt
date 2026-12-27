@@ -21,7 +21,7 @@ class UsabilityImpl @PublishedApi internal constructor(override val unusableReas
     override val bestReason: UnusableReason
         get() = unusableReasons.maxBy { it.priority }
 
-    companion object {
+    companion {
         inline fun build(crossinline block: EnumSet<UnusableReason>.() -> Unit) =
             enumSetOf<UnusableReason>()
                 .apply(block)

@@ -141,7 +141,7 @@ class SlashMyCommand : GlobalApplicationCommandProvider, SlashOptionChoiceProvid
         }
     }
 
-    companion object {
+    companion {
         const val autocompleteHandlerName = "MyCommand: autocompleteStr"
     }
 }

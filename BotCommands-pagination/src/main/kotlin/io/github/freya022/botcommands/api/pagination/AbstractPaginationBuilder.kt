@@ -2,7 +2,6 @@ package io.github.freya022.botcommands.api.pagination
 
 import io.github.freya022.botcommands.api.components.Components
 import io.github.freya022.botcommands.api.components.data.InteractionConstraints
-import io.github.freya022.botcommands.api.components.data.InteractionConstraints.Companion.empty
 import io.github.freya022.botcommands.api.core.BContext
 import io.github.freya022.botcommands.api.pagination.paginator.AbstractPaginatorBuilder
 import io.github.freya022.botcommands.api.pagination.paginator.Paginator
@@ -25,7 +24,7 @@ abstract class AbstractPaginationBuilder<T : AbstractPaginationBuilder<T, R>, R 
 
     var cleanAfterRefresh: Boolean = Paginator.Defaults.cleanAfterRefresh
         private set
-    var constraints: InteractionConstraints = empty()
+    var constraints: InteractionConstraints = InteractionConstraints.empty()
         private set
     var timeout: TimeoutInfo<R>? = Components.defaultEphemeralTimeout?.takeIfFinite()?.let { TimeoutInfo(it, onTimeout = null) }
         private set

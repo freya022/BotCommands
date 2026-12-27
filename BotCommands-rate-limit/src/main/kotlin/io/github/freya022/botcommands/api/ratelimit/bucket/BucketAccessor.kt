@@ -5,8 +5,6 @@ import io.github.bucket4j.BucketConfiguration
 import io.github.bucket4j.distributed.proxy.ProxyManager
 import io.github.freya022.botcommands.api.ratelimit.RateLimitScope
 import io.github.freya022.botcommands.api.ratelimit.RateLimitingContext
-import io.github.freya022.botcommands.api.ratelimit.bucket.BucketAccessor.Companion.createInMemory
-import io.github.freya022.botcommands.api.ratelimit.bucket.BucketAccessor.Companion.createProxied
 import io.github.freya022.botcommands.internal.ratelimit.bucket.InMemoryBucketAccessor
 import io.github.freya022.botcommands.internal.ratelimit.bucket.ProxyBucketAccessor
 
@@ -19,7 +17,7 @@ import io.github.freya022.botcommands.internal.ratelimit.bucket.ProxyBucketAcces
 interface BucketAccessor {
     suspend fun getBucket(context: RateLimitingContext): Bucket
 
-    companion object {
+    companion {
         /**
          * Creates an in-memory [BucketAccessor] implementation using [RateLimitScope].
          *
@@ -29,7 +27,6 @@ interface BucketAccessor {
          * @param scope                 Scope of the rate limit, see [RateLimitScope] values.
          * @param configurationSupplier A supplier of [BucketConfiguration], describing the rate limits
          */
-        @JvmStatic
         fun createInMemory(scope: RateLimitScope, configurationSupplier: BucketConfigurationSupplier): BucketAccessor {
             return InMemoryBucketAccessor(scope, configurationSupplier)
         }
@@ -43,7 +40,6 @@ interface BucketAccessor {
          * @param keyTransformer        Transforms the bucket key into the proxy's expected key type
          * @param configurationSupplier A supplier of [BucketConfiguration], describing the rate limits
          */
-        @JvmStatic
         fun <K> createProxied(
             proxyManager: ProxyManager<K>,
             keySupplier: BucketKeySupplier,

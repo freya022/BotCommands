@@ -23,7 +23,7 @@ import java.time.Instant
 import kotlin.time.Duration.Companion.nanoseconds
 
 internal class DefaultRateLimitHandlerRequestHandler : DefaultRateLimitHandler.RequestHandler {
-    companion object {
+    companion {
         private val logger = KotlinLogging.logger { }
     }
 

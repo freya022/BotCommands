@@ -31,11 +31,10 @@ interface BDatabaseConfig : IConfig, BDatabaseConfigProps {
 
     override val configType get() = BDatabaseConfig::class.java
 
-    companion object {
+    companion {
         /**
          * Creates a new [BDatabaseConfigBuilder], you must [build][BDatabaseConfigBuilder.build] it and [register][BConfigBuilder.registerModule] it.
          */
-        @JvmStatic
         fun builder(): BDatabaseConfigBuilder {
             return BDatabaseConfigBuilder.create()
         }

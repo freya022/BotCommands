@@ -121,14 +121,12 @@ interface ComponentInteractionFilter : Filter {
     fun check(event: GenericComponentInteractionCreateEvent, handlerName: String?): String? =
         throw NotImplementedError("${this.javaClass.simpleNestedName} must implement the 'isAccepted' or 'isAcceptedSuspend' method")
 
-    companion object {
-        @JvmStatic
+    companion {
         @JvmName("or")
         fun orJava(left: ComponentInteractionFilter, right: ComponentInteractionFilter): ComponentInteractionFilter {
             return left or right
         }
 
-        @JvmStatic
         @JvmName("and")
         fun andJava(left: ComponentInteractionFilter, right: ComponentInteractionFilter): ComponentInteractionFilter {
             return left and right

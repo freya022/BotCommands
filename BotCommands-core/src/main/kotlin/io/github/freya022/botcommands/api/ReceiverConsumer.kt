@@ -13,10 +13,9 @@ fun interface ReceiverConsumer<T> : (T) -> Unit {
         return receiver
     }
 
-    companion object {
+    companion {
         private val NOOP = ReceiverConsumer<Any?> { }
 
-        @JvmStatic
         @Suppress("UNCHECKED_CAST")
         fun <T> noop(): ReceiverConsumer<T> = NOOP as ReceiverConsumer<T>
     }

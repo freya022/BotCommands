@@ -82,7 +82,7 @@ open class KotlinTypeToken<T> {
         return "KotlinTypeToken(type=$type)"
     }
 
-    companion object {
+    companion {
 
         /**
          * Creates a [KotlinTypeToken] constructed by a [clazz], followed by its type arguments.
@@ -100,7 +100,6 @@ open class KotlinTypeToken<T> {
          * As you can see, this cannot guarantee type safety,
          * you must take care of passing the right number of arguments.
          */
-        @JvmStatic
         @JvmOverloads
         fun ofClass(clazz: Class<*>, arguments: List<KotlinTypeToken<*>> = listOf()): KotlinTypeToken<*> =
             KotlinTypeToken<Any>(
@@ -117,14 +116,12 @@ open class KotlinTypeToken<T> {
          * If the given class has type parameters, they will be replaced by star projections (`*`),
          * this is equivalent to [`clazz.startProjectedType`][KClass.starProjectedType].
          */
-        @JvmStatic
         @SkipJavaReflectionOverload
         fun ofKClass(clazz: KClass<*>) = KotlinTypeToken<Any>(clazz.starProjectedType)
 
         /**
          * Creates a [KotlinTypeToken] with the given [KType], unchanged.
          */
-        @JvmStatic
         @SkipJavaReflectionOverload
         fun ofType(type: KType) = KotlinTypeToken<Any>(type)
     }

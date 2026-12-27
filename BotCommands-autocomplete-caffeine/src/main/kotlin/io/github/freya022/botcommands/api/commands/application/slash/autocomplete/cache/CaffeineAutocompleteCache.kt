@@ -10,12 +10,11 @@ import io.github.freya022.botcommands.api.commands.application.slash.autocomplet
  */
 interface CaffeineAutocompleteCache {
 
-    companion object {
+    companion {
 
         /**
          * Creates a builder for a factory of [CaffeineAutocompleteCache], must be passed to [AutocompleteInfoBuilder.cache]
          */
-        @JvmStatic
         fun builder(): CaffeineAutocompleteCacheFactoryBuilder = CaffeineAutocompleteCacheFactoryBuilder()
     }
 }
