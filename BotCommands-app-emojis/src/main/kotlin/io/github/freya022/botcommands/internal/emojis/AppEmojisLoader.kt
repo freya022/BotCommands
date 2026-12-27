@@ -222,7 +222,7 @@ internal class AppEmojisLoader internal constructor(
     // Identifier is the field name for annotation usages, UUID for "manual" registration
     private data class LoadRequest(val basePath: String, val assetPattern: String, val emojiName: String, val identifier: String)
 
-    internal companion object {
+    companion {
 
         // This has to be a getter so we can mock this property
         internal val maxAppEmojis get() = ApplicationEmoji.MAX_APPLICATION_EMOJIS

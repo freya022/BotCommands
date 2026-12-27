@@ -415,7 +415,7 @@ class BApplicationConfigBuilder private constructor() : BApplicationConfigProps 
         }
     }
 
-    internal companion object {
+    companion {
         @JvmSynthetic
         internal fun create(): BApplicationConfigBuilder = BApplicationConfigBuilder()
     }

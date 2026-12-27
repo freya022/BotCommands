@@ -69,7 +69,7 @@ class BAppEmojisConfigBuilder private constructor() : BAppEmojisConfigProps {
         override val deleteOnOutOfSlots = this@BAppEmojisConfigBuilder.deleteOnOutOfSlots
     }
 
-    internal companion object {
+    companion {
         @JvmSynthetic
         internal fun create(): BAppEmojisConfigBuilder = BAppEmojisConfigBuilder()
     }

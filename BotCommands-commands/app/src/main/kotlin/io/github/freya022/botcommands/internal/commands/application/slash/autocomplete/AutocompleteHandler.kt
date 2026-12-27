@@ -102,7 +102,7 @@ class AutocompleteHandler internal constructor(
         }
     }
 
-    internal companion object {
+    companion {
         internal fun String.asChoice(type: JDAOptionType): Command.Choice? {
             return when (type) {
                 JDAOptionType.STRING -> Command.Choice(this, this)

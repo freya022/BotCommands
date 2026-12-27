@@ -149,7 +149,7 @@ class BTextConfigBuilder private constructor() : BTextConfigProps {
         override val dmClosedEmoji by lazy(this@BTextConfigBuilder.dmClosedEmojiSupplier)
     }
 
-    internal companion object {
+    companion {
         @JvmSynthetic
         internal fun create(): BTextConfigBuilder = BTextConfigBuilder()
     }

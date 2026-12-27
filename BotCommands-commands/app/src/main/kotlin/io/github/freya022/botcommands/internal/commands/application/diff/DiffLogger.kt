@@ -9,7 +9,7 @@ internal sealed class DiffLogger {
 
     internal abstract fun printLogs()
 
-    internal companion object {
+    companion {
         internal fun <R> withLogger(title: String, block: DiffLogger.() -> R): R {
             return when {
                 logger.isTraceEnabled() -> {

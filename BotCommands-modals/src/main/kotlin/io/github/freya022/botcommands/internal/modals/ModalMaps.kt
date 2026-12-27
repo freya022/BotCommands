@@ -105,7 +105,7 @@ internal class ModalMaps(context: BContext) {
         }
     }
 
-    internal companion object {
+    companion {
         internal fun isCompatibleModal(id: String): Boolean = id.startsWith(MODAL_PREFIX)
         internal fun parseModalId(id: String): Long {
             require(isCompatibleModal(id)) {

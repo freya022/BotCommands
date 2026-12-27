@@ -60,7 +60,7 @@ internal class ChannelResolverFactory(private val messagesFactory: TextCommandsM
             }
         })
 
-        private companion object {
+        companion {
             private val channelPattern = Pattern.compile("<#(\\d+)>|(\\d+)")
         }
     }

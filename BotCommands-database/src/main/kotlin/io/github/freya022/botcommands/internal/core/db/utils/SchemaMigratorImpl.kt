@@ -74,7 +74,7 @@ class SchemaMigratorImpl(
         abstract fun checkModuleIsPresent()
     }
 
-    private companion object {
+    companion {
 
         private fun checkModuleClassIsPresent(className: String, moduleName: String) {
             try {

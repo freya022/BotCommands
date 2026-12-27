@@ -154,7 +154,7 @@ class BDatabaseConfigBuilder private constructor() : BDatabaseConfigProps {
         override val queryLogThreshold = this@BDatabaseConfigBuilder.queryLogThreshold
     }
 
-    internal companion object {
+    companion {
         @JvmSynthetic
         internal fun create(): BDatabaseConfigBuilder = BDatabaseConfigBuilder()
     }

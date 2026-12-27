@@ -67,7 +67,7 @@ class BComponentsConfigBuilder private constructor() : BComponentsConfigProps {
     fun build() = object : BComponentsConfig {
     }
 
-    internal companion object {
+    companion {
         @JvmSynthetic
         internal fun create(): BComponentsConfigBuilder = BComponentsConfigBuilder()
     }

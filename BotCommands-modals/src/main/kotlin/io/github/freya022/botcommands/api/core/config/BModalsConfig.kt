@@ -46,7 +46,7 @@ class BModalsConfigBuilder private constructor() : BModalsConfigProps {
     fun build() = object : BModalsConfig {
     }
 
-    internal companion object {
+    companion {
         @JvmSynthetic
         internal fun create(): BModalsConfigBuilder = BModalsConfigBuilder()
     }

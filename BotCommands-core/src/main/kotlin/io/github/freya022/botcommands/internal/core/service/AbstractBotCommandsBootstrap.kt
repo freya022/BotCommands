@@ -62,7 +62,7 @@ abstract class AbstractBotCommandsBootstrap(protected val config: BConfig) : Bot
         fun onInit()
     }
 
-    private companion object {
+    companion {
         private val listeners: List<Listener> = ServiceLoader.load(Listener::class.java).toList()
     }
 }

@@ -85,7 +85,7 @@ class PriorityGlobalRestRateLimiter(
 
         override fun hashCode(): Int = id.hashCode()
 
-        private companion object {
+        companion {
             private val _id = AtomicLong(0)
         }
     }

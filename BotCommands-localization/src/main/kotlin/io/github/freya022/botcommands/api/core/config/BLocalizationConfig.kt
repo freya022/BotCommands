@@ -80,7 +80,7 @@ class BLocalizationConfigBuilder private constructor() : BLocalizationConfigProp
         override val responseBundles: Set<String> = this@BLocalizationConfigBuilder.responseBundles.toImmutableSet()
     }
 
-    internal companion object {
+    companion {
         @JvmSynthetic
         internal fun create(): BLocalizationConfigBuilder = BLocalizationConfigBuilder()
     }

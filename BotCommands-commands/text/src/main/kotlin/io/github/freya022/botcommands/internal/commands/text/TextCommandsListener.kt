@@ -286,7 +286,7 @@ internal class TextCommandsListener internal constructor(
         MISSING_CONTENT_INTENT_WITH_PREFIX_WITHOUT_PING,
         ;
 
-        internal companion object {
+        companion {
             internal fun check(config: BTextConfig, jdaService: JDAService, textPrefixSupplier: TextPrefixSupplier?): Status {
                 // Priority:
                 // MISSING_CONTENT_INTENT_WITH_PREFIX_WITHOUT_PING

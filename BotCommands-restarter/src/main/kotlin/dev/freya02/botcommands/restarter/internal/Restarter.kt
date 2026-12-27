@@ -94,7 +94,7 @@ internal class Restarter private constructor() {
         return error
     }
 
-    internal companion object {
+    companion {
 
         private const val RESTARTED_THREAD_NAME = "restartedMain"
 
@@ -113,8 +113,8 @@ internal class Restarter private constructor() {
                 "Restarter is already initialized!"
             }
 
-            this.instance = Restarter()
-            this.config = config
+            Restarter.instance = Restarter()
+            Restarter.config = config
             instance.initialize()
         }
     }

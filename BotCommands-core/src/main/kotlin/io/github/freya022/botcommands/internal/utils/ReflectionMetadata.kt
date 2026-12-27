@@ -58,7 +58,7 @@ internal class ReflectionMetadata(
         return methodMetadataMap[executable]
     }
 
-    internal companion object {
+    companion {
 
         private var _instance: ReflectionMetadata? = null
         internal val instance: ReflectionMetadata

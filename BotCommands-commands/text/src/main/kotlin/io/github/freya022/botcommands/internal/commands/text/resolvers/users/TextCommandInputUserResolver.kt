@@ -35,7 +35,7 @@ internal class TextCommandInputUserResolver :
         return retrieveOrNull(id, event.message)
     }
 
-    internal companion object {
+    companion {
         internal val userMentionPattern: Pattern = Pattern.compile("<@(\\d+)>|(\\d+)")
     }
 }
