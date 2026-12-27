@@ -36,7 +36,7 @@ internal class ComponentHandlerExecutor internal constructor(
 ) {
     internal suspend fun runHandler(component: ActionComponentData, event: GenericComponentInteractionCreateEvent): Boolean {
         if (component is PersistentComponentData) {
-            (val handlerName, val userData) = component.handler ?: return true
+            val (handlerName, userData) = component.handler ?: return true
 
             val descriptor = when (component.componentType) {
                 ComponentType.BUTTON -> componentHandlerContainer.getButtonDescriptor(handlerName)
