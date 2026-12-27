@@ -59,8 +59,6 @@ internal class PersistentTimeout private constructor(
     }
 }
 
-@BService
-@RequiresComponents
 internal object PersistentTimeoutComponentDataOptionCache {
     private val cache = ConcurrentHashMap<CacheKey, List<TimeoutHandlerOption>>()
 
@@ -78,8 +76,12 @@ internal object PersistentTimeoutComponentDataOptionCache {
         }
     }
 
-    @BEventListener
-    fun onShutdown(event: BShutdownEvent) {
-        cache.clear()
+    @BService
+    @RequiresComponents
+    class ShutdownListener {
+        @BEventListener
+        fun onShutdown(event: BShutdownEvent) {
+            cache.clear()
+        }
     }
 }

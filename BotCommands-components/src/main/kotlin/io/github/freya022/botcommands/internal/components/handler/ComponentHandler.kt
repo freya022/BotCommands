@@ -57,8 +57,6 @@ internal class PersistentHandler private constructor(val handlerName: String, va
     }
 }
 
-@BService
-@RequiresComponents
 internal object PersistentHandlerComponentDataOptionCache {
     private val cache = ConcurrentHashMap<CacheKey, List<ComponentHandlerOption>>()
 
@@ -78,9 +76,13 @@ internal object PersistentHandlerComponentDataOptionCache {
         }
     }
 
-    @BEventListener
-    fun onShutdown(event: BShutdownEvent) {
-        cache.clear()
+    @BService
+    @RequiresComponents
+    class ShutdownListener {
+        @BEventListener
+        fun onShutdown(event: BShutdownEvent) {
+            cache.clear()
+        }
     }
 }
 
