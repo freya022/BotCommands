@@ -20,9 +20,13 @@ import kotlin.reflect.KFunction
 @BService
 @RequiresApplicationCommands
 class AutocompleteInfoAutoBuilder internal constructor() : AutocompleteHandlerProvider {
+
+    companion {
+        private val cacheBuilders = ServiceLoader.load(CacheBuilder::class.java).toList()
+    }
+
     override fun declareAutocomplete(manager: AutocompleteManager) {
         val functionAnnotationsMap = manager.context.getService<FunctionAnnotationsMap>()
-        val cacheBuilders = ServiceLoader.load(CacheBuilder::class.java).toList()
 
         functionAnnotationsMap.get<AutocompleteHandler>()
             .requiredFilter(FunctionFilter.nonStatic())

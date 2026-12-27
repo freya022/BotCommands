@@ -22,7 +22,9 @@ class DefaultRateLimitHandler(
     val deleteOnRefill: Boolean,
 ) : RateLimitHandler {
 
-    private val handlers = ServiceLoader.load(RequestHandler::class.java)
+    companion {
+        private val handlers = ServiceLoader.load(RequestHandler::class.java)
+    }
 
     override suspend fun onRateLimit(context: RateLimitingContext, probe: ConsumptionProbe) {
         for (handler in handlers) {

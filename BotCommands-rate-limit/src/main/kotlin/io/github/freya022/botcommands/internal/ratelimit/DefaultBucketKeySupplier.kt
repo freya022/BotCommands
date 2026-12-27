@@ -12,7 +12,9 @@ private val logger = KotlinLogging.logger { }
 
 class DefaultBucketKeySupplier internal constructor(val scope: RateLimitScope) : BucketKeySupplier {
 
-    private val handlers = ServiceLoader.load(RequestHandler::class.java)
+    companion {
+        private val handlers = ServiceLoader.load(RequestHandler::class.java)
+    }
 
     override fun getKey(context: RateLimitingContext): BucketKeySupplier.Key {
         for (handler in handlers) {
