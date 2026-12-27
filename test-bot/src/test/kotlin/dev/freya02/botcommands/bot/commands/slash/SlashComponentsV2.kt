@@ -89,7 +89,7 @@ class SlashComponentsV2(
             actionRow {
                 components += buttons.danger("Button").ephemeral {
                     bindTo { buttonEvent ->
-                        buttonEvent.reply_("My reference ID is ${buttonEvent.component.uniqueId}")
+                        buttonEvent.reply_("My reference ID is ${buttonEvent.component.uniqueId}", ephemeral = true).await()
                     }
                 }
                 components += buttons.success("No way... A second one").ephemeral {

@@ -121,7 +121,7 @@ internal class ClasspathWatcher private constructor() {
                 logger.info { "${deletedPaths.size} files were deleted in ${directory.absolutePathString()}: $deletedPaths" }
                 snapshots[directory] = deletedPaths.associateWith { DeletedSourceFile } + snapshot
                 // So we can re-register them in case they are recreated
-                registeredDirectories.removeAll(deletedPaths.map { directory.resolve(it) })
+                registeredDirectories.removeAll(deletedPaths.mapTo(hashSetOf()) { directory.resolve(it) })
                 return@any true
             }
 

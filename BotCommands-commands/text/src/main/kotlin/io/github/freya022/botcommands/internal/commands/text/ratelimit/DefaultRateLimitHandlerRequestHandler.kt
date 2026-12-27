@@ -11,6 +11,7 @@ import io.github.freya022.botcommands.api.core.service.getService
 import io.github.freya022.botcommands.api.ratelimit.RateLimitScope
 import io.github.freya022.botcommands.api.ratelimit.RateLimitingContext
 import io.github.freya022.botcommands.internal.ratelimit.handler.DefaultRateLimitHandler
+import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import net.dv8tion.jda.api.entities.channel.middleman.GuildChannel
@@ -22,6 +23,10 @@ import java.time.Instant
 import kotlin.time.Duration.Companion.nanoseconds
 
 internal class DefaultRateLimitHandlerRequestHandler : DefaultRateLimitHandler.RequestHandler {
+    companion object {
+        private val logger = KotlinLogging.logger { }
+    }
+
     override suspend fun handle(
         instance: DefaultRateLimitHandler,
         context: RateLimitingContext,
@@ -46,6 +51,9 @@ internal class DefaultRateLimitHandlerRequestHandler : DefaultRateLimitHandler.R
                         jda.getChannel<GuildMessageChannel>(channelId)
                             ?.deleteMessageById(messageId)
                             ?.awaitCatching()
+                            ?.onFailure {
+                                logger.debug(it) { "Failed to delete rate limit cooldown message" }
+                            }
                     }
                 }
             }

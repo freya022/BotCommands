@@ -28,7 +28,7 @@ object RestResultTest {
         assertNull(restResult.exceptionOrNullIfIgnored(), "Should have been recovered")
         assertNull(restResult.exceptionOrNull(), "Should have been recovered")
         val value = assertDoesNotThrow("Should have been recovered") { restResult.getOrThrow() }
-        assertEquals(value, Math.PI)
+        assertEquals(Math.PI, value)
     }
 
     @Test

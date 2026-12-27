@@ -18,7 +18,8 @@ internal object MessageSourceFactoryClassPathProcessor : ClassPathProcessor {
 
         val classInfo = data.classInfo
         val kClass = data.kClass
-        val annotation = classInfo.getAnnotationInfo(MessageSourceFactory::class.java)?.loadClassAndInstantiate() as MessageSourceFactory? ?: return
+        val annotation = classInfo.getAnnotationInfo(MessageSourceFactory::class.java)?.loadClassAndInstantiate() as? MessageSourceFactory?
+            ?: return
 
         require(classInfo.implementsInterface(IMessageSourceFactory::class.java)) {
             "${classInfo.shortQualifiedName} must implement ${IMessageSourceFactory::class.simpleName}"

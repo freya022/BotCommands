@@ -8,6 +8,7 @@ import io.github.freya022.botcommands.api.ratelimit.RateLimitScope
 import io.github.freya022.botcommands.api.ratelimit.RateLimitingContext
 import io.github.freya022.botcommands.api.ratelimit.handler.RateLimitHandler
 import io.github.freya022.botcommands.internal.utils.throwInternal
+import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import net.dv8tion.jda.api.interactions.callbacks.IReplyCallback
@@ -46,6 +47,9 @@ class DefaultRateLimitHandler(
             deleteScope.launch {
                 delay(probe.nanosToWaitForRefill.nanoseconds)
                 hook.deleteOriginal().awaitCatching()
+                    .onFailure {
+                        logger.debug(it) { "Failed to delete rate limit cooldown message" }
+                    }
             }
         }
     }
@@ -55,6 +59,8 @@ class DefaultRateLimitHandler(
     }
 
     companion object {
+        private val logger = KotlinLogging.logger { }
+
         val deleteScope = namedDefaultScope("Rate limit message delete", 1, isDaemon = true)
     }
 }

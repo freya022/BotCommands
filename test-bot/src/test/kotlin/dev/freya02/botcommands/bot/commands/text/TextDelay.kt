@@ -11,6 +11,7 @@ import io.github.freya022.botcommands.api.components.builder.bindWith
 import io.github.freya022.botcommands.api.components.event.ButtonEvent
 import kotlinx.coroutines.delay
 import kotlin.system.measureTimeMillis
+import kotlin.time.Duration.Companion.milliseconds
 
 @Command
 @RequiresComponents
@@ -18,7 +19,7 @@ class TextDelay {
     @JDATextCommandVariation(path = ["delay"])
     suspend fun runDelay(event: BaseCommandEvent, buttons: Buttons) {
         val millis = measureTimeMillis {
-            delay(1000)
+            delay(1000.milliseconds)
         }
 
         event.message.reply("delayed after $millis ms")
@@ -39,7 +40,7 @@ class TextDelay {
         event.deferReply(true).queue()
 
         val millis = measureTimeMillis {
-            delay(1000)
+            delay(1000.milliseconds)
         }
 
         event.hook.sendMessage("delayed after $millis ms").setEphemeral(true).queue()
