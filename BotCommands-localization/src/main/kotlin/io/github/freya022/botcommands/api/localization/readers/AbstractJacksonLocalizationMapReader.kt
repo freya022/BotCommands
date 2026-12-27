@@ -101,7 +101,7 @@ abstract class AbstractJacksonLocalizationMapReader(
     }
 
     private fun MutableMap<String, LocalizationTemplate>.discoverEntries(request: LocalizationMapRequest, entries: Set<Map.Entry<String, *>>, currentPath: String = "") {
-        entries.forEach { (prefix, value) ->
+        entries.forEach { [prefix, value] ->
             val key = appendPath(currentPath, prefix)
 
             when (value) {

@@ -10,7 +10,7 @@ class JavaFormattableArgumentFactory : FormattableArgumentFactory {
     override val regex: Regex = Regex("""(\w+):(%.+?)""")
 
     override fun get(matchResult: MatchResult, locale: Locale): FormattableArgument {
-        val (formatterName, formatter) = matchResult.destructured
+        val [formatterName, formatter] = matchResult.destructured
         return JavaFormattableArgument(formatterName, formatter, locale)
     }
 }

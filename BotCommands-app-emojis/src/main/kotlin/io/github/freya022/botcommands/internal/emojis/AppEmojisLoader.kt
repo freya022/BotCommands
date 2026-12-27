@@ -79,7 +79,7 @@ internal class AppEmojisLoader internal constructor(
 
         // Separate lazy from eager properties
         // Can't mix both as lazy properties registration would trigger loading of eager properties
-        val (lazyProperties, eagerProperties) = (clazz.staticProperties + clazz.declaredMemberProperties)
+        val [lazyProperties, eagerProperties] = (clazz.staticProperties + clazz.declaredMemberProperties)
             .filter { it.returnType.jvmErasure == ApplicationEmoji::class }
             .partition { it.javaField?.type == Lazy::class.java }
 

@@ -38,7 +38,7 @@ internal class ServiceCreationStackImpl : ServiceCreationStack {
         set.addLast(provider)
 
         try {
-            val (instance, duration) = block()
+            val [instance, duration] = block()
             logger.trace {
                 val instanceTypeName = instance.javaClass.simpleNestedName
                 val loadedAsTypes = provider.types.joinToString(prefix = "[", postfix = "]") { it.simpleNestedName }

@@ -29,7 +29,7 @@ internal class TracedPreparedStatement internal constructor(
     override fun executeUpdate(): Int = measureTime { preparedStatement.executeUpdate() }
 
     private inline fun <R> measureTime(block: () -> R): R {
-        val (result, duration) = measureTimedValue {
+        val [result, duration] = measureTimedValue {
             runCatching { block() }
         }
 

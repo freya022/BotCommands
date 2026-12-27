@@ -114,20 +114,20 @@ internal class BCInstantiableServices internal constructor(serviceProviders: Ser
 
         val nonUniqueImplementations = typeToImplementations
             // Only keep single-implementation interfaced service which have multiple implementations
-            .filter { (interfacedType, providers) -> !interfacedType.acceptMultiple && providers.size > 1 }
+            .filter { [interfacedType, providers] -> !interfacedType.acceptMultiple && providers.size > 1 }
         if (nonUniqueImplementations.isNotEmpty()) {
             val message = buildString {
                 appendLine("Interfaced services with '${InterfacedService::acceptMultiple.reference} = false' cannot have multiple implementations, " +
                         "please adjust your services so at most one implementation is instantiable:")
 
-                nonUniqueImplementations.forEach { (interfacedServiceType, implementations) ->
+                nonUniqueImplementations.forEach { [interfacedServiceType, implementations] ->
                     appendLine("${interfacedServiceType.clazz.simpleNestedName}:\n${implementations.joinAsList { it.getProviderSignature() }}")
                 }
             }
             throwState(message)
         }
 
-        typeToImplementations.forEach { (interfacedType, providers) ->
+        typeToImplementations.forEach { [interfacedType, providers] ->
             logger.trace { "Found implementations of ${interfacedType.clazz.simpleNestedName} in ${providers.joinToString { it.primaryType.simpleNestedName }}" }
         }
     }
@@ -139,7 +139,7 @@ internal class BCInstantiableServices internal constructor(serviceProviders: Ser
 
 internal fun duplicatedNamedProvidersMsg(providers: Map<String, List<ServiceProvider>>) = buildString {
     appendLine("More than one service provider define usable services by the same name:")
-    appendLine(providers.entries.joinAsList("-") { (k, v) -> "$k\n${v.joinAsList(linePrefix = "    -") { it.getProviderSignature() }}" })
+    appendLine(providers.entries.joinAsList("-") { [k, v] -> "$k\n${v.joinAsList(linePrefix = "    -") { it.getProviderSignature() }}" })
     appendLine()
     appendLine("Consider using a condition so only one of them can be used, or use a different name")
 }

@@ -41,7 +41,7 @@ internal class EventListenerList {
     }
 
     private fun newMap() = enumMapOf<RunMode, MutableList<EventHandlerFunction>>().apply {
-        map.forEach { (mode, handlers) ->
+        map.forEach { [mode, handlers] ->
             put(mode, handlers.toMutableList() /* copy */)
         }
     }

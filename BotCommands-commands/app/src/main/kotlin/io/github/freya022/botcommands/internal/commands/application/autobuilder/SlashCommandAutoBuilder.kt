@@ -91,7 +91,7 @@ internal class SlashCommandAutoBuilder(
 
         val duplicatePaths = functions.groupBy { it.path.fullPath }.filterValues { it.size >= 2 }
         check(duplicatePaths.isEmpty()) {
-            val sharedPaths = duplicatePaths.entries.joinAsList { (path, metadataList) ->
+            val sharedPaths = duplicatePaths.entries.joinAsList { [path, metadataList] ->
                 val signatures = metadataList.joinAsList { it.func.shortSignature }
                 "$path:\n${signatures.prependIndent()}"
             }
@@ -132,7 +132,7 @@ internal class SlashCommandAutoBuilder(
 
         val functionsByName = functions.groupBy { it.path.name }
         // At this point we have made sure that subcommands have an @TopLevelSlashCommandData at least once
-        functionsByName.forEach { (name, metadataList) ->
+        functionsByName.forEach { [name, metadataList] ->
             fun findTopLevelMetadata(): SlashFunctionMetadata? {
                 return metadataList.firstOrNull { it.func.hasAnnotationRecursive<TopLevelSlashCommandData>() }
             }
@@ -200,7 +200,7 @@ internal class SlashCommandAutoBuilder(
             }
         }
 
-        this.metadata = topLevelMetadata + groupedBuilders.mapValues { (_, builder) -> builder.build() }
+        this.metadata = topLevelMetadata + groupedBuilders.mapValues { [_, builder] -> builder.build() }
     }
 
     context(logger: SkipLogger)

@@ -73,7 +73,7 @@ internal object PostLoadValidator {
             }
 
             // Check specializations
-            for ((locale, bundle) in localizedBundles) {
+            for ([locale, bundle] in localizedBundles) {
                 val localizedTemplate = bundle[templateKey]
                     ?: throwInternal("Template '$templateKey' could not be found from bundle '$bundleName' with locale ${locale.toLanguageTag()} but root template was, templates were probably not merged")
 

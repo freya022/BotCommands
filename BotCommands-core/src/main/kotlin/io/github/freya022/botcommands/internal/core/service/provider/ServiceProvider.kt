@@ -179,7 +179,7 @@ internal fun ServiceProvider.checkConditions(serviceContainer: BCServiceContaine
         }
     }
 
-    annotatedElement.findAllAnnotationsWith<Condition>().forEach { (userCondition, metadataAnnotation) ->
+    annotatedElement.findAllAnnotationsWith<Condition>().forEach { [userCondition, metadataAnnotation] ->
         val customConditionError = checkCustomCondition(serviceContainer, checkedClass, userCondition, metadataAnnotation)
         if (customConditionError != null) {
             return customConditionError

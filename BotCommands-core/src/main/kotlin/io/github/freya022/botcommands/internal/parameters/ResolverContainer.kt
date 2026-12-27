@@ -46,7 +46,7 @@ class ResolverContainer(
                 }
             }
 
-            val resolversStr = factoriesByResolverType.entries.joinToString("\n") { (interfaceClass, factories) ->
+            val resolversStr = factoriesByResolverType.entries.joinToString("\n") { [interfaceClass, factories] ->
                 buildString {
                     val factories = factories.sortedBy { it.factoryTypeOrAdaptedResolverType.simpleNestedName }
 

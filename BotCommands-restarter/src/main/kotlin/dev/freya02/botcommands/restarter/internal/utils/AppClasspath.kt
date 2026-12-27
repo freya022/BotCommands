@@ -40,7 +40,7 @@ object AppClasspath {
 
         logger.debug { "Restart classpath exclude patterns: $excludePatterns" }
 
-        val (includedPaths, excludedPaths) = ManagementFactory.getRuntimeMXBean().classPath
+        val [includedPaths, excludedPaths] = ManagementFactory.getRuntimeMXBean().classPath
             .split(File.pathSeparator)
             .map(::Path)
             .filter { it.isDirectory() }
