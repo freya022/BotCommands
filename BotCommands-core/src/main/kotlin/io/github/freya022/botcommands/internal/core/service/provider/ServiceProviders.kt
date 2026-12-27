@@ -12,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentSkipListSet
 import kotlin.reflect.KClass
 import kotlin.reflect.full.memberProperties
+import kotlin.reflect.full.staticProperties
 import kotlin.reflect.jvm.javaGetter
 import kotlin.reflect.jvm.kotlinFunction
 
@@ -61,6 +62,7 @@ internal class ServiceProviders : ClassGraphProcessor {
         val function =
             method.kotlinFunction
                 ?: kClass.memberProperties.find { it.javaGetter == method }?.getter
+                ?: kClass.staticProperties.find { it.javaGetter == method }?.getter
                 ?: throwInternal("Cannot get KFunction/KProperty.Getter from $method")
         putServiceProvider(FunctionServiceProvider(function))
     }
