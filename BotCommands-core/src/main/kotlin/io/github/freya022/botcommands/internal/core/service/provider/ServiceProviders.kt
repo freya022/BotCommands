@@ -34,7 +34,7 @@ internal class ServiceProviders : ClassPathProcessor {
         if (!data.isService) return
         if (data.classInfo.isAnnotation) return
 
-        if (data.isProbablyObject) {
+        if (data.kClass.isObject) {
             putServiceProvider(ObjectServiceProvider(data.kClass))
         } else {
             putServiceProvider(ClassServiceProvider(data.kClass))
