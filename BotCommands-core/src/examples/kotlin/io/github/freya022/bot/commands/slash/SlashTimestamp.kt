@@ -2,12 +2,10 @@ package io.github.freya022.bot.commands.slash
 
 import io.github.alox1d.dateparser.DateParser
 import io.github.freya022.botcommands.api.commands.annotations.Command
-import io.github.freya022.botcommands.api.commands.application.CommandScope
-import io.github.freya022.botcommands.api.commands.application.slash.GlobalSlashEvent
+import io.github.freya022.botcommands.api.commands.application.slash.GuildSlashEvent
 import io.github.freya022.botcommands.api.commands.application.slash.annotations.JDASlashCommand
 import io.github.freya022.botcommands.api.commands.application.slash.annotations.Length
 import io.github.freya022.botcommands.api.commands.application.slash.annotations.SlashOption
-import io.github.freya022.botcommands.api.commands.application.slash.annotations.TopLevelSlashCommandData
 import kotlinx.datetime.IllegalTimeZoneException
 import kotlinx.datetime.TimeZone
 import net.dv8tion.jda.api.utils.TimeFormat
@@ -18,10 +16,9 @@ import kotlin.time.toKotlinInstant
 
 @Command
 public class SlashTimestamp {
-    @TopLevelSlashCommandData(scope = CommandScope.GLOBAL)
     @JDASlashCommand(name = "timestamp", description = "Create a Discord timestamp that each viewer sees in their own time zone")
     public fun onSlashTimestamp(
-        event: GlobalSlashEvent,
+        event: GuildSlashEvent,
         @SlashOption(name = "date", description = "Date and time, e.g. tomorrow at 7pm")
         @Length(max = 100) input: String,
         @SlashOption(name = "zone", description = "Time zone of the date you entered, e.g. Europe/Paris")
@@ -32,6 +29,12 @@ public class SlashTimestamp {
     }
 }
 
+/**
+ * Resolves the expression in [zoneId] from the start of the interaction minute.
+ * This keeps a time like 19:00 from inheriting seconds from [reference].
+ *
+ * @return A timestamp preview with copyable markup, or a hint for correcting the input.
+ */
 internal fun timestampReply(input: String, zoneId: String, reference: Instant): String {
     val zone = try {
         TimeZone.of(zoneId.trim())
@@ -39,7 +42,6 @@ internal fun timestampReply(input: String, zoneId: String, reference: Instant): 
         return "Use a time zone such as `Europe/Paris` or `America/New_York`."
     }
 
-    // Resolve "tomorrow" at interaction time in the sender's chosen zone.
     val text = input.trim()
     val minute = reference.truncatedTo(ChronoUnit.MINUTES).toKotlinInstant()
     val result = DateParser().parseDetailed(text, minute, zone).singleOrNull()
