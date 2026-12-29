@@ -25,6 +25,7 @@ import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.Arguments.argumentSet
 import org.junit.jupiter.params.provider.MethodSource
+import java.awt.Color
 import kotlin.reflect.full.valueParameters
 import kotlin.test.assertEquals
 
@@ -76,6 +77,7 @@ object ModalInputResolverTests {
                 "modalAttachmentResolver",
                 "modalAttachmentListResolver",
                 "modalBooleanResolver",
+                "modalColorResolver",
             )
 
             every { findAnnotationOnService("modalMentionsResolver", Resolver::class) } returns Resolver(0)
@@ -84,6 +86,7 @@ object ModalInputResolverTests {
             every { findAnnotationOnService("modalAttachmentResolver", Resolver::class) } returns Resolver(0)
             every { findAnnotationOnService("modalAttachmentListResolver", Resolver::class) } returns Resolver(0)
             every { findAnnotationOnService("modalBooleanResolver", Resolver::class) } returns Resolver(0)
+            every { findAnnotationOnService("modalColorResolver", Resolver::class) } returns Resolver(0)
 
             every { getService("modalMentionsResolver", ParameterResolver::class) } returns ModalMentionsResolver
             every { getService("modalStringResolver", ParameterResolver::class) } returns ModalStringResolver
@@ -91,6 +94,7 @@ object ModalInputResolverTests {
             every { getService("modalAttachmentResolver", ParameterResolver::class) } returns ModalAttachmentResolver
             every { getService("modalAttachmentListResolver", ParameterResolver::class) } returns ModalAttachmentListResolver
             every { getService("modalBooleanResolver", ParameterResolver::class) } returns ModalBooleanResolver
+            every { getService("modalColorResolver", ParameterResolver::class) } returns ModalColorResolver
         }
         val resolvers = ResolverContainer(serviceContainer, listOf(ModalIMentionableResolverFactory))
 
@@ -374,6 +378,20 @@ object ModalInputResolverTests {
                 parameterName = "nullableString",
                 expectedParameterValue = null
             ),
+            arguments(
+                type = COLOR_PICKER,
+                name = "<color> -> <color>",
+                getter = ModalMapping::getAsColor to Color.GRAY,
+                parameterName = "color",
+                expectedParameterValue = Color.GRAY
+            ),
+            arguments(
+                type = COLOR_PICKER,
+                name = "<no selection> -> null",
+                getter = ModalMapping::getAsColor to null,
+                parameterName = "nullableColor",
+                expectedParameterValue = null
+            ),
         )
         return listOf
     }
@@ -401,5 +419,7 @@ object ModalInputResolverTests {
         @Suppress("unused") attachment: Message.Attachment?,
         @Suppress("unused") attachmentList: List<Message.Attachment>,
         @Suppress("unused") boolean: Boolean,
+        @Suppress("unused") color: Color,
+        @Suppress("unused") nullableColor: Color?,
     ) {}
 }
