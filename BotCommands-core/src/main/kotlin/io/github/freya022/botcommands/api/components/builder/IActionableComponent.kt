@@ -3,9 +3,7 @@ package io.github.freya022.botcommands.api.components.builder
 import io.github.freya022.botcommands.api.commands.annotations.RateLimitReference
 import io.github.freya022.botcommands.api.commands.ratelimit.declaration.RateLimitProvider
 import io.github.freya022.botcommands.api.components.ComponentInteractionFilter
-import io.github.freya022.botcommands.api.components.annotations.ComponentData
-import io.github.freya022.botcommands.api.components.annotations.JDAButtonListener
-import io.github.freya022.botcommands.api.components.annotations.JDASelectMenuListener
+import io.github.freya022.botcommands.api.components.annotations.*
 import io.github.freya022.botcommands.api.components.ratelimit.ComponentRateLimitReference
 import io.github.freya022.botcommands.api.components.serialization.annotations.SerializableComponentData
 import io.github.freya022.botcommands.api.core.BContext
@@ -87,7 +85,7 @@ inline fun <reified T : ComponentInteractionFilter> IActionableComponent<*>.filt
 /**
  * Allows components to have persistent handlers bound to them.
  *
- * These handlers are represented by a method with a [JDAButtonListener] or [JDASelectMenuListener] annotation on it,
+ * These handlers are represented by a method with a [JDAButtonListener], [JDASelectMenuListener], or [JDAMenuActionItemListener] annotation on it,
  * and will still exist after a restart.
  */
 interface IPersistentActionableComponent<T : IPersistentActionableComponent<T>> : IActionableComponent<T> {
@@ -106,7 +104,7 @@ interface IPersistentActionableComponent<T : IPersistentActionableComponent<T>> 
      * For serializable objects, you must instead use [@SerializableComponentData][SerializableComponentData].
      *
      * @param handlerName The name of the handler to run when the component is clicked,
-     * defined by either [JDAButtonListener] or [JDASelectMenuListener]
+     * defined by [JDAButtonListener], [JDASelectMenuListener], or [JDAMenuActionItemListener]
      * @param data The data to pass to the component handler
      */
     @CheckReturnValue
@@ -127,7 +125,7 @@ interface IPersistentActionableComponent<T : IPersistentActionableComponent<T>> 
      * For serializable objects, you must instead use [@SerializableComponentData][SerializableComponentData].
      *
      * @param handlerName The name of the handler to run when the component is clicked,
-     * defined by either [JDAButtonListener] or [JDASelectMenuListener]
+     * defined by [JDAButtonListener], [JDASelectMenuListener], or [JDAMenuActionItemListener]
      * @param data The data to pass to the component handler
      */
     @CheckReturnValue
@@ -1024,7 +1022,8 @@ private fun <C : IPersistentActionableComponent<C>> C.bindWithClassCallable(func
 private fun findHandlerName(func: KFunction<*>): String {
     val rawHandlerName = func.findAnnotationRecursive<JDAButtonListener>()?.name
         ?: func.findAnnotationRecursive<JDASelectMenuListener>()?.name
-        ?: throwArgument(func, "Could not find ${annotationRef<JDAButtonListener>()} or ${annotationRef<JDASelectMenuListener>()}")
+        ?: func.findAnnotationRecursive<JDAMenuActionItemListener>()?.name
+        ?: throwArgument(func, "Could not find ${annotationRef<JDAButtonListener>()}, ${annotationRef<JDASelectMenuListener>()} or ${annotationRef<JDAMenuActionItemListener>()}")
 
     return FunctionQualifierUtils.getEffectiveName(rawHandlerName, func)
 }

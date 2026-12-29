@@ -5,6 +5,7 @@ import io.github.freya022.botcommands.api.components.ComponentInteractionFilter
 import io.github.freya022.botcommands.api.components.annotations.RequiresComponents
 import io.github.freya022.botcommands.api.components.event.ButtonEvent
 import io.github.freya022.botcommands.api.components.event.EntitySelectEvent
+import io.github.freya022.botcommands.api.components.event.MenuActionItemEvent
 import io.github.freya022.botcommands.api.components.event.StringSelectEvent
 import io.github.freya022.botcommands.api.core.BContext
 import io.github.freya022.botcommands.api.core.Filter
@@ -25,10 +26,7 @@ import io.github.freya022.botcommands.internal.utils.throwInternal
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent
-import net.dv8tion.jda.api.events.interaction.component.EntitySelectInteractionEvent
-import net.dv8tion.jda.api.events.interaction.component.GenericComponentInteractionCreateEvent
-import net.dv8tion.jda.api.events.interaction.component.StringSelectInteractionEvent
+import net.dv8tion.jda.api.events.interaction.component.*
 import net.dv8tion.jda.api.exceptions.InsufficientPermissionException
 
 private val logger = KotlinLogging.logger { }
@@ -100,6 +98,7 @@ internal class ComponentsListener(
             is ButtonInteractionEvent -> ButtonEvent(context, event, cancellableRateLimit, localizableInteraction)
             is StringSelectInteractionEvent -> StringSelectEvent(context, event, cancellableRateLimit, localizableInteraction)
             is EntitySelectInteractionEvent -> EntitySelectEvent(context, event, cancellableRateLimit, localizableInteraction)
+            is MenuActionItemInteractionEvent -> MenuActionItemEvent(context, event, cancellableRateLimit, localizableInteraction)
             else -> throwInternal("Unhandled component event: ${event::class.simpleName}")
         }
     }
