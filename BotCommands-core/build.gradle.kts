@@ -108,6 +108,9 @@ dependencies {
     "examplesImplementation"(libs.h2)
     "examplesImplementation"(libs.flyway.core)
 
+    // Natural language timestamps
+    "examplesImplementation"(libs.dateparser)
+
     // -------------------- TEST DEPENDENCIES --------------------
 
     // JUnit + Mockk + Logback

@@ -21,6 +21,7 @@ You can then run the `Main` class.
 * [A ban command with full localization support](kotlin/io/github/freya022/bot/commands/slash/SlashBan.kt)
 * [A ban command with an aggregate parameter](kotlin/io/github/freya022/bot/commands/slash/SlashBan.kt), see `aggregate` in `SlashBanDetailedFront#onDeclare`
 * [A choose command using varargs](kotlin/io/github/freya022/bot/commands/slash/SlashChoose.kt)
+* [A timestamp command with a date and time zone](kotlin/io/github/freya022/bot/commands/slash/SlashTimestamp.kt). Try `/timestamp date:tomorrow at 7pm zone:Europe/Paris` to get a private preview and copy the timestamp into a message.
 * [An alternative handler when a text command is used incorrectly (help command replacement)](kotlin/io/github/freya022/bot/commands/text/HelpCommand.kt)
 * [A choose command which autocompletes your sentence with previous words](kotlin/io/github/freya022/bot/commands/slash/SlashSentence.kt), on `SlashSentence#onSentencePartAutocomplete`
 * [A choose command using inline classes](kotlin/io/github/freya022/bot/commands/slash/SlashSentence.kt), with `SlashSentence.SentenceParts`
